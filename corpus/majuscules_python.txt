@@ -1,0 +1,11 @@
+Titre : Mettre une chaîne en majuscules
+Langage : python
+Question : Comment convertir un texte en majuscules ?
+Mots-clés : majuscules, minuscules, capitale, upper, lower, casse, convertir, chaîne, string, texte, lettres
+Explication : On transforme chaque lettre de la chaîne en sa version majuscule ; les langages de haut niveau ont une méthode toute faite, en C on applique toupper caractère par caractère. upper(), lower(), capitalize() et title() couvrent les cas courants.
+Code :
+texte = "bonjour le monde"
+print(texte.upper())       # BONJOUR LE MONDE
+print(texte.capitalize())  # Bonjour le monde
+print(texte.title())       # Bonjour Le Monde
+# .lower() pour l'inverse

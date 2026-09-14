@@ -1,0 +1,12 @@
+Titre : Générer un nombre aléatoire
+Langage : python
+Question : Comment tirer un nombre aléatoire entre 1 et 6 ?
+Mots-clés : aléatoire, hasard, random, tirer, tirage, dé, générer, nombre, entier, graine, seed
+Explication : On utilise le générateur pseudo-aléatoire de la bibliothèque standard, initialisé avec une graine (souvent l'heure courante) pour obtenir des tirages différents à chaque exécution, puis on ramène le résultat dans l'intervalle voulu. random.randint(a, b) inclut les deux bornes ; random.seed(n) fixe la graine pour des tirages reproductibles.
+Code :
+import random
+
+de = random.randint(1, 6)        # entier entre 1 et 6 inclus
+reel = random.random()           # réel entre 0.0 et 1.0
+choix = random.choice(["pile", "face"])
+print(de, reel, choix)

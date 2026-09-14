@@ -1,0 +1,19 @@
+Titre : Inverser une chaîne de caractères
+Langage : c++
+Question : Comment inverser une chaîne de caractères ?
+Mots-clés : inverser, inversion, renverser, retourner, à l'envers, miroir, reverse, chaîne, string, texte, caractères
+Explication : On lit les caractères de la fin vers le début (ou on échange le premier avec le dernier, le deuxième avec l'avant-dernier, etc.) pour construire la chaîne inversée. std::reverse de <algorithm> inverse n'importe quelle séquence en place.
+Code :
+#include <iostream>
+#include <string>
+#include <algorithm>
+
+std::string inverser(std::string s) {
+    std::reverse(s.begin(), s.end());
+    return s;
+}
+
+int main() {
+    std::cout << inverser("bonjour") << std::endl;  // ruojnob
+    return 0;
+}

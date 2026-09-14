@@ -1,0 +1,23 @@
+Titre : Convertir une chaîne de caractères en entier
+Langage : c++
+Question : Comment convertir une chaîne de caractères en nombre entier ?
+Mots-clés : convertir, conversion, chaîne, string, entier, int, nombre, parser, parse, transformer, texte en nombre, cast
+Explication : Chaque langage fournit une fonction de conversion texte → entier ; il faut prévoir le cas où le texte n'est pas un nombre valide, qui déclenche une erreur ou renvoie une valeur particulière. std::stoi lève std::invalid_argument si le texte n'est pas un entier ; std::stod pour un décimal.
+Code :
+#include <iostream>
+#include <string>
+#include <stdexcept>
+
+int main() {
+    std::string texte = "42";
+    int nombre = std::stoi(texte);
+    std::cout << nombre + 1 << std::endl;  // 43
+
+    try {
+        std::stoi("abc");
+    } catch (const std::invalid_argument&) {
+        std::cout << "Ce n'est pas un entier" << std::endl;
+    }
+    // std::stod("3.14") pour un nombre décimal
+    return 0;
+}

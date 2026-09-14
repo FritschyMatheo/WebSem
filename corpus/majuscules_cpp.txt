@@ -1,0 +1,18 @@
+Titre : Mettre une chaîne en majuscules
+Langage : c++
+Question : Comment convertir un texte en majuscules ?
+Mots-clés : majuscules, minuscules, capitale, upper, lower, casse, convertir, chaîne, string, texte, lettres
+Explication : On transforme chaque lettre de la chaîne en sa version majuscule ; les langages de haut niveau ont une méthode toute faite, en C on applique toupper caractère par caractère. std::transform applique std::toupper à chaque caractère en place.
+Code :
+#include <iostream>
+#include <string>
+#include <algorithm>
+#include <cctype>
+
+int main() {
+    std::string texte = "bonjour le monde";
+    std::transform(texte.begin(), texte.end(), texte.begin(),
+                   [](unsigned char c) { return std::toupper(c); });
+    std::cout << texte << std::endl;  // BONJOUR LE MONDE
+    return 0;
+}

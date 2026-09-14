@@ -1,0 +1,23 @@
+Titre : Suite de Fibonacci
+Langage : c++
+Question : Comment calculer le n-ième terme de la suite de Fibonacci ?
+Mots-clés : fibonacci, suite, séquence, terme, itératif, boucle, nombre, 0 1 1 2 3 5 8
+Explication : Chaque terme est la somme des deux précédents (0, 1, 1, 2, 3, 5, 8...) ; la version itérative garde seulement les deux derniers termes en mémoire et avance n fois. Une variable temporaire « suivant » est nécessaire pour faire avancer les deux termes.
+Code :
+#include <iostream>
+
+long fibonacci(int n) {
+    long a = 0, b = 1;
+    for (int i = 0; i < n; i++) {
+        long suivant = a + b;
+        a = b;
+        b = suivant;
+    }
+    return a;
+}
+
+int main() {
+    for (int i = 0; i < 10; i++) std::cout << fibonacci(i) << " ";  // 0 1 1 2 3 5 8 13 21 34
+    std::cout << std::endl;
+    return 0;
+}

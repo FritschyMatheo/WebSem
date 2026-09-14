@@ -1,0 +1,13 @@
+Titre : PGCD de deux nombres (algorithme d'Euclide)
+Langage : python
+Question : Comment calculer le PGCD de deux entiers ?
+Mots-clés : pgcd, plus grand commun diviseur, euclide, gcd, diviseur, reste, modulo, deux nombres, entiers
+Explication : L'algorithme d'Euclide remplace (a, b) par (b, a mod b) tant que b n'est pas nul ; quand b vaut zéro, a est le plus grand commun diviseur. math.gcd(a, b) existe dans la bibliothèque standard.
+Code :
+def pgcd(a, b):
+    while b != 0:
+        a, b = b, a % b
+    return a
+
+print(pgcd(48, 18))  # 6
+# Variante : import math ; math.gcd(48, 18)

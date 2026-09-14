@@ -1,0 +1,19 @@
+Titre : Supprimer les doublons d'une liste
+Langage : java
+Question : Comment enlever les éléments en double d'une liste ?
+Mots-clés : doublons, doublon, dupliqués, répétitions, unique, distinct, supprimer, enlever, dédoublonner, liste, tableau, ensemble, set
+Explication : On parcourt la liste en gardant en mémoire les éléments déjà vus (dans un ensemble) et on ne conserve que ceux rencontrés pour la première fois, ce qui préserve l'ordre d'apparition. LinkedHashSet supprime les doublons en conservant l'ordre d'insertion.
+Code :
+import java.util.ArrayList;
+import java.util.LinkedHashSet;
+import java.util.List;
+
+public class Doublons {
+    static List<Integer> sansDoublons(List<Integer> liste) {
+        return new ArrayList<>(new LinkedHashSet<>(liste)); // LinkedHashSet garde l'ordre
+    }
+
+    public static void main(String[] args) {
+        System.out.println(sansDoublons(List.of(1, 2, 2, 3, 1))); // [1, 2, 3]
+    }
+}

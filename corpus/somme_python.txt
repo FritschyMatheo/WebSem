@@ -1,0 +1,14 @@
+Titre : Somme des éléments d'une liste
+Langage : python
+Question : Comment faire la somme des nombres d'une liste ?
+Mots-clés : somme, additionner, addition, total, cumul, sum, liste, tableau, nombres, ajouter
+Explication : On parcourt la liste et on ajoute chaque élément à un accumulateur initialisé à zéro ; à la fin, l'accumulateur contient le total. Python fournit aussi la fonction intégrée sum().
+Code :
+def somme(liste):
+    total = 0
+    for x in liste:
+        total += x
+    return total
+
+print(somme([1, 2, 3, 4]))  # 10
+# Variante : print(sum([1, 2, 3, 4]))

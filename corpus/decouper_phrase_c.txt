@@ -1,0 +1,21 @@
+Titre : Découper une phrase en mots
+Langage : c
+Question : Comment découper une phrase en une liste de mots ?
+Mots-clés : découper, séparer, split, mots, phrase, tokeniser, espaces, séparateur, chaîne, string, liste de mots
+Explication : On coupe la chaîne à chaque espace (ou autre séparateur) pour obtenir une liste de mots ; c'est la première étape de tout traitement de texte, y compris la tokenisation vue en cours. strtok modifie la chaîne d'origine en y insérant des '\0' ; il faut donc travailler sur une copie modifiable.
+Code :
+#include <stdio.h>
+#include <string.h>
+
+int main(void) {
+    char phrase[] = "le chat dort sur le canapé";  /* strtok modifie la chaîne */
+    int nb = 0;
+    char *mot = strtok(phrase, " ");
+    while (mot != NULL) {
+        printf("[%s] ", mot);
+        nb++;
+        mot = strtok(NULL, " ");
+    }
+    printf("\n%d mots\n", nb);  /* 6 mots */
+    return 0;
+}

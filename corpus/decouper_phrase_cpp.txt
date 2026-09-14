@@ -1,0 +1,23 @@
+Titre : Découper une phrase en mots
+Langage : c++
+Question : Comment découper une phrase en une liste de mots ?
+Mots-clés : découper, séparer, split, mots, phrase, tokeniser, espaces, séparateur, chaîne, string, liste de mots
+Explication : On coupe la chaîne à chaque espace (ou autre séparateur) pour obtenir une liste de mots ; c'est la première étape de tout traitement de texte, y compris la tokenisation vue en cours. L'opérateur >> sur un istringstream lit un mot à la fois en sautant les espaces.
+Code :
+#include <iostream>
+#include <sstream>
+#include <string>
+#include <vector>
+
+int main() {
+    std::string phrase = "le chat dort sur le canapé";
+    std::istringstream flux(phrase);
+    std::vector<std::string> mots;
+    std::string mot;
+    while (flux >> mot) {
+        mots.push_back(mot);
+    }
+    for (const auto& m : mots) std::cout << "[" << m << "] ";  // [le] [chat] [dort] ...
+    std::cout << "\n" << mots.size() << " mots" << std::endl;   // 6 mots
+    return 0;
+}

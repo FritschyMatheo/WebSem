@@ -1,0 +1,21 @@
+Titre : Lire un fichier texte ligne par ligne
+Langage : java
+Question : Comment lire le contenu d'un fichier texte ?
+Mots-clés : lire, lecture, ouvrir, fichier, texte, ligne par ligne, read, open, entrée, parcourir un fichier
+Explication : On ouvre le fichier en lecture, on lit chaque ligne dans une boucle jusqu'à la fin du fichier, puis on referme le fichier ; il faut aussi gérer le cas où le fichier n'existe pas. Le try-with-resources referme automatiquement le BufferedReader.
+Code :
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
+
+public class LireFichier {
+    public static void main(String[] args) throws IOException {
+        try (BufferedReader lecteur = new BufferedReader(new FileReader("donnees.txt"))) {
+            String ligne;
+            int numero = 1;
+            while ((ligne = lecteur.readLine()) != null) {
+                System.out.println(numero++ + " " + ligne);
+            }
+        }
+    }
+}

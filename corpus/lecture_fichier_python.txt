@@ -1,0 +1,12 @@
+Titre : Lire un fichier texte ligne par ligne
+Langage : python
+Question : Comment lire le contenu d'un fichier texte ?
+Mots-clés : lire, lecture, ouvrir, fichier, texte, ligne par ligne, read, open, entrée, parcourir un fichier
+Explication : On ouvre le fichier en lecture, on lit chaque ligne dans une boucle jusqu'à la fin du fichier, puis on referme le fichier ; il faut aussi gérer le cas où le fichier n'existe pas. Le bloc with referme automatiquement le fichier, même en cas d'erreur.
+Code :
+with open("donnees.txt", "r", encoding="utf-8") as fichier:
+    for numero, ligne in enumerate(fichier, start=1):
+        print(numero, ligne.rstrip("\n"))
+
+# Variante : tout lire d'un coup
+# contenu = open("donnees.txt", encoding="utf-8").read()

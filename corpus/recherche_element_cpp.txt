@@ -1,0 +1,25 @@
+Titre : Rechercher un élément dans une liste (recherche linéaire)
+Langage : c++
+Question : Comment trouver la position d'un élément dans une liste ?
+Mots-clés : rechercher, recherche linéaire, séquentielle, trouver, position, indice, index, contient, appartient, présent, liste, tableau
+Explication : La recherche linéaire parcourt la liste du début à la fin et renvoie l'indice du premier élément égal à la valeur cherchée, ou -1 si la valeur est absente. std::find de <algorithm> renvoie un itérateur ; on le compare à end() pour savoir si la valeur est absente.
+Code :
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+int rechercher(const std::vector<int>& v, int valeur) {
+    for (size_t i = 0; i < v.size(); i++) {
+        if (v[i] == valeur) return i;
+    }
+    return -1;
+}
+
+int main() {
+    std::vector<int> v = {4, 8, 15, 16};
+    std::cout << rechercher(v, 15) << std::endl;  // 2
+    std::cout << rechercher(v, 42) << std::endl;  // -1
+    auto it = std::find(v.begin(), v.end(), 15);  // variante : it != v.end() si trouvé
+    std::cout << (it - v.begin()) << std::endl;   // 2
+    return 0;
+}

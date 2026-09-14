@@ -1,0 +1,19 @@
+Titre : Écrire dans un fichier texte
+Langage : java
+Question : Comment écrire du texte dans un fichier ?
+Mots-clés : écrire, écriture, enregistrer, sauvegarder, créer un fichier, write, fichier, texte, sortie, ajouter à la fin
+Explication : On ouvre le fichier en écriture (ce qui le crée ou l'écrase), on y écrit les lignes une à une, puis on le referme ; un mode « ajout » permet d'écrire à la suite du contenu existant sans l'écraser. PrintWriter offre println ; new FileWriter(nom, true) ouvre en mode ajout.
+Code :
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.PrintWriter;
+
+public class EcrireFichier {
+    public static void main(String[] args) throws IOException {
+        try (PrintWriter sortie = new PrintWriter(new FileWriter("sortie.txt"))) {
+            sortie.println("première ligne");
+            sortie.println("deuxième ligne");
+        }
+        // new FileWriter("sortie.txt", true) pour ajouter à la fin
+    }
+}

@@ -1,0 +1,17 @@
+Titre : Supprimer les doublons d'une liste
+Langage : python
+Question : Comment enlever les éléments en double d'une liste ?
+Mots-clés : doublons, doublon, dupliqués, répétitions, unique, distinct, supprimer, enlever, dédoublonner, liste, tableau, ensemble, set
+Explication : On parcourt la liste en gardant en mémoire les éléments déjà vus (dans un ensemble) et on ne conserve que ceux rencontrés pour la première fois, ce qui préserve l'ordre d'apparition. list(dict.fromkeys(liste)) garde l'ordre ; list(set(liste)) est plus court mais perd l'ordre.
+Code :
+def sans_doublons(liste):
+    resultat = []
+    vus = set()
+    for x in liste:
+        if x not in vus:
+            vus.add(x)
+            resultat.append(x)
+    return resultat
+
+print(sans_doublons([1, 2, 2, 3, 1]))  # [1, 2, 3]
+# Variante : list(dict.fromkeys(liste)) garde l'ordre ; list(set(liste)) ne le garde pas

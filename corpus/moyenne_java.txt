@@ -1,0 +1,20 @@
+Titre : Moyenne des éléments d'une liste
+Langage : java
+Question : Comment calculer la moyenne d'une liste de nombres ?
+Mots-clés : moyenne, average, mean, somme divisée, liste, tableau, nombres, statistique
+Explication : La moyenne est la somme des éléments divisée par leur nombre ; il faut penser au cas de la liste vide pour éviter une division par zéro. On calcule dans un double pour obtenir une division réelle et non entière.
+Code :
+public class Moyenne {
+    static double moyenne(int[] tableau) {
+        if (tableau.length == 0) return 0.0;
+        double total = 0;
+        for (int x : tableau) {
+            total += x;
+        }
+        return total / tableau.length;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(moyenne(new int[]{2, 4, 6})); // 4.0
+    }
+}

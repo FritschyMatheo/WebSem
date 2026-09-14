@@ -1,0 +1,17 @@
+Titre : Calculer une factorielle
+Langage : c
+Question : Comment calculer la factorielle d'un nombre ?
+Mots-clés : factorielle, factorial, n!, récursif, récursion, récursivité, produit des entiers, nombre
+Explication : La factorielle de n est le produit 1 × 2 × ... × n ; on l'écrit naturellement de façon récursive : n! = n × (n-1)! avec 0! = 1! = 1. On renvoie un long car la factorielle grandit très vite (13! dépasse un int 32 bits).
+Code :
+#include <stdio.h>
+
+long factorielle(int n) {
+    if (n <= 1) return 1;
+    return n * factorielle(n - 1);
+}
+
+int main(void) {
+    printf("%ld\n", factorielle(5));  /* 120 */
+    return 0;
+}

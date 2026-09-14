@@ -1,0 +1,20 @@
+Titre : Élever un nombre à une puissance
+Langage : java
+Question : Comment calculer une puissance (base exposant) ?
+Mots-clés : puissance, exposant, élever, carré, cube, pow, power, multiplication répétée, nombre
+Explication : Élever une base à un exposant entier revient à multiplier la base par elle-même exposant fois ; une boucle suffit, et les bibliothèques standard proposent une fonction pow pour les cas généraux (exposants réels). Math.pow(base, exposant) renvoie un double.
+Code :
+public class Puissance {
+    static long puissance(int base, int exposant) {
+        long resultat = 1;
+        for (int i = 0; i < exposant; i++) {
+            resultat *= base;
+        }
+        return resultat;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(puissance(2, 10));  // 1024
+        System.out.println(Math.pow(2, 10));   // 1024.0 (variante)
+    }
+}

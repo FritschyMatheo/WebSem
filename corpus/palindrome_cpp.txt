@@ -1,0 +1,19 @@
+Titre : Tester si une chaîne est un palindrome
+Langage : c++
+Question : Comment vérifier qu'un mot est un palindrome ?
+Mots-clés : palindrome, symétrique, se lit dans les deux sens, kayak, chaîne, string, mot, tester, vérifier
+Explication : Un palindrome se lit de la même façon dans les deux sens : on compare le premier caractère avec le dernier, le deuxième avec l'avant-dernier, et ainsi de suite jusqu'au milieu. std::equal compare la première moitié avec la chaîne lue à l'envers (rbegin).
+Code :
+#include <iostream>
+#include <string>
+#include <algorithm>
+
+bool estPalindrome(const std::string& s) {
+    return std::equal(s.begin(), s.begin() + s.size() / 2, s.rbegin());
+}
+
+int main() {
+    std::cout << estPalindrome("kayak") << std::endl;   // 1
+    std::cout << estPalindrome("python") << std::endl;  // 0
+    return 0;
+}

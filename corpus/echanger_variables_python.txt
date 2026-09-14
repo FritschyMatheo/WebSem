@@ -1,0 +1,14 @@
+Titre : Échanger le contenu de deux variables
+Langage : python
+Question : Comment échanger les valeurs de deux variables ?
+Mots-clés : échanger, échange, permuter, permutation, swap, intervertir, deux variables, temporaire, valeurs
+Explication : L'échange classique passe par une variable temporaire : on sauvegarde a, on copie b dans a, puis on remet la sauvegarde dans b ; pour que l'échange soit visible hors d'une fonction, il faut passer les variables par adresse ou par référence. L'affectation multiple a, b = b, a échange sans variable temporaire.
+Code :
+a, b = 1, 2
+a, b = b, a          # affectation multiple, pas besoin de variable temporaire
+print(a, b)          # 2 1
+
+# Version classique avec variable temporaire
+tmp = a
+a = b
+b = tmp

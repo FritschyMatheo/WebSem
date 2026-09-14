@@ -1,0 +1,20 @@
+Titre : Échanger le contenu de deux variables
+Langage : c
+Question : Comment échanger les valeurs de deux variables ?
+Mots-clés : échanger, échange, permuter, permutation, swap, intervertir, deux variables, temporaire, valeurs
+Explication : L'échange classique passe par une variable temporaire : on sauvegarde a, on copie b dans a, puis on remet la sauvegarde dans b ; pour que l'échange soit visible hors d'une fonction, il faut passer les variables par adresse ou par référence. La fonction reçoit des pointeurs (&a, &b) pour modifier les variables de l'appelant.
+Code :
+#include <stdio.h>
+
+void echanger(int *x, int *y) {
+    int tmp = *x;
+    *x = *y;
+    *y = tmp;
+}
+
+int main(void) {
+    int a = 1, b = 2;
+    echanger(&a, &b);          /* passage par adresse (pointeurs) */
+    printf("%d %d\n", a, b);   /* 2 1 */
+    return 0;
+}

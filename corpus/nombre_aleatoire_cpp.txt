@@ -1,0 +1,17 @@
+Titre : Générer un nombre aléatoire
+Langage : c++
+Question : Comment tirer un nombre aléatoire entre 1 et 6 ?
+Mots-clés : aléatoire, hasard, random, tirer, tirage, dé, générer, nombre, entier, graine, seed
+Explication : On utilise le générateur pseudo-aléatoire de la bibliothèque standard, initialisé avec une graine (souvent l'heure courante) pour obtenir des tirages différents à chaque exécution, puis on ramène le résultat dans l'intervalle voulu. Le module <random> (mt19937 + distribution) remplace l'ancien rand() du C.
+Code :
+#include <iostream>
+#include <random>
+
+int main() {
+    std::random_device graine;
+    std::mt19937 generateur(graine());
+    std::uniform_int_distribution<int> de(1, 6);             // entier entre 1 et 6 inclus
+    std::uniform_real_distribution<double> reel(0.0, 1.0);
+    std::cout << de(generateur) << " " << reel(generateur) << std::endl;
+    return 0;
+}

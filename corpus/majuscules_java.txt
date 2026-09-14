@@ -1,0 +1,13 @@
+Titre : Mettre une chaîne en majuscules
+Langage : java
+Question : Comment convertir un texte en majuscules ?
+Mots-clés : majuscules, minuscules, capitale, upper, lower, casse, convertir, chaîne, string, texte, lettres
+Explication : On transforme chaque lettre de la chaîne en sa version majuscule ; les langages de haut niveau ont une méthode toute faite, en C on applique toupper caractère par caractère. toUpperCase() et toLowerCase() renvoient une nouvelle chaîne (les String sont immuables).
+Code :
+public class Majuscules {
+    public static void main(String[] args) {
+        String texte = "bonjour le monde";
+        System.out.println(texte.toUpperCase()); // BONJOUR LE MONDE
+        System.out.println(texte.toLowerCase()); // bonjour le monde
+    }
+}

@@ -1,0 +1,27 @@
+Titre : Trier une liste par ordre croissant
+Langage : c
+Question : Comment trier une liste de nombres ?
+Mots-clés : tri, trier, ordonner, classer, ordre croissant, sort, tri à bulles, liste, tableau
+Explication : Le tri à bulles compare les éléments voisins et les échange s'ils sont dans le mauvais ordre, en répétant le parcours jusqu'à ce que la liste soit triée ; c'est simple à comprendre mais lent (O(n²)), les bibliothèques standard proposent des tris plus rapides. La bibliothèque standard propose qsort() dans <stdlib.h>, qui demande une fonction de comparaison.
+Code :
+#include <stdio.h>
+
+void tri_bulles(int t[], int n) {
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < n - 1 - i; j++) {
+            if (t[j] > t[j + 1]) {
+                int tmp = t[j];
+                t[j] = t[j + 1];
+                t[j + 1] = tmp;
+            }
+        }
+    }
+}
+
+int main(void) {
+    int t[] = {5, 1, 4, 2};
+    tri_bulles(t, 4);
+    for (int i = 0; i < 4; i++) printf("%d ", t[i]);  /* 1 2 4 5 */
+    printf("\n");
+    return 0;
+}

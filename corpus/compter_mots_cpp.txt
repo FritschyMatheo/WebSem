@@ -1,0 +1,27 @@
+Titre : Compter les occurrences des mots d'un texte
+Langage : c++
+Question : Comment compter le nombre de fois que chaque mot apparaît dans un texte ?
+Mots-clés : compter, occurrences, fréquence, dictionnaire, table de hachage, map, mots, texte, comptage, histogramme
+Explication : On découpe le texte en mots puis on utilise un dictionnaire (table associative) mot → compteur : pour chaque mot rencontré on incrémente son compteur, en le créant à zéro s'il n'existe pas encore. std::map crée automatiquement l'entrée à 0 lors du premier compteur[mot]++.
+Code :
+#include <iostream>
+#include <map>
+#include <sstream>
+#include <string>
+
+std::map<std::string, int> compterMots(const std::string& texte) {
+    std::map<std::string, int> compteur;
+    std::istringstream flux(texte);
+    std::string mot;
+    while (flux >> mot) {
+        compteur[mot]++;
+    }
+    return compteur;
+}
+
+int main() {
+    for (const auto& [mot, n] : compterMots("le chat et le chien")) {
+        std::cout << mot << " : " << n << std::endl;  // chat : 1, chien : 1, et : 1, le : 2
+    }
+    return 0;
+}

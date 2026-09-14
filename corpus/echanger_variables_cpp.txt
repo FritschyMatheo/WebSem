@@ -1,0 +1,22 @@
+Titre : Échanger le contenu de deux variables
+Langage : c++
+Question : Comment échanger les valeurs de deux variables ?
+Mots-clés : échanger, échange, permuter, permutation, swap, intervertir, deux variables, temporaire, valeurs
+Explication : L'échange classique passe par une variable temporaire : on sauvegarde a, on copie b dans a, puis on remet la sauvegarde dans b ; pour que l'échange soit visible hors d'une fonction, il faut passer les variables par adresse ou par référence. Le passage par référence (int&) permet à la fonction de modifier les variables de l'appelant ; std::swap existe déjà.
+Code :
+#include <iostream>
+#include <utility>
+
+void echanger(int& x, int& y) {   // passage par référence
+    int tmp = x;
+    x = y;
+    y = tmp;
+}
+
+int main() {
+    int a = 1, b = 2;
+    echanger(a, b);
+    std::cout << a << " " << b << std::endl;  // 2 1
+    std::swap(a, b);                          // variante de la bibliothèque standard
+    return 0;
+}

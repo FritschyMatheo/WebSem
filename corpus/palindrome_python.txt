@@ -1,0 +1,12 @@
+Titre : Tester si une chaîne est un palindrome
+Langage : python
+Question : Comment vérifier qu'un mot est un palindrome ?
+Mots-clés : palindrome, symétrique, se lit dans les deux sens, kayak, chaîne, string, mot, tester, vérifier
+Explication : Un palindrome se lit de la même façon dans les deux sens : on compare le premier caractère avec le dernier, le deuxième avec l'avant-dernier, et ainsi de suite jusqu'au milieu. On peut aussi comparer la chaîne avec son inverse chaine[::-1].
+Code :
+def est_palindrome(chaine):
+    s = chaine.lower().replace(" ", "")
+    return s == s[::-1]
+
+print(est_palindrome("kayak"))   # True
+print(est_palindrome("python"))  # False

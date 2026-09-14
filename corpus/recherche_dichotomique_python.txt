@@ -1,0 +1,20 @@
+Titre : Recherche dichotomique dans une liste triée
+Langage : python
+Question : Comment faire une recherche dichotomique (binaire) dans un tableau trié ?
+Mots-clés : dichotomie, dichotomique, binaire, binary search, recherche rapide, liste triée, tableau trié, milieu, logarithmique
+Explication : Dans une liste triée, on compare la valeur cherchée à l'élément du milieu : si elle est plus petite on continue dans la moitié gauche, sinon dans la moitié droite, en divisant l'intervalle par deux à chaque étape (complexité O(log n)). Le module bisect (bisect.bisect_left) implémente cette recherche.
+Code :
+def recherche_dichotomique(liste_triee, valeur):
+    gauche, droite = 0, len(liste_triee) - 1
+    while gauche <= droite:
+        milieu = (gauche + droite) // 2
+        if liste_triee[milieu] == valeur:
+            return milieu
+        if liste_triee[milieu] < valeur:
+            gauche = milieu + 1
+        else:
+            droite = milieu - 1
+    return -1
+
+print(recherche_dichotomique([1, 3, 5, 7, 9, 11], 7))  # 3
+# Variante : import bisect ; bisect.bisect_left(liste, 7)

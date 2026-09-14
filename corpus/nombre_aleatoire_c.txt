@@ -1,0 +1,17 @@
+Titre : Générer un nombre aléatoire
+Langage : c
+Question : Comment tirer un nombre aléatoire entre 1 et 6 ?
+Mots-clés : aléatoire, hasard, random, tirer, tirage, dé, générer, nombre, entier, graine, seed
+Explication : On utilise le générateur pseudo-aléatoire de la bibliothèque standard, initialisé avec une graine (souvent l'heure courante) pour obtenir des tirages différents à chaque exécution, puis on ramène le résultat dans l'intervalle voulu. srand(time(NULL)) ne doit être appelé qu'une seule fois ; rand() % 6 + 1 ramène dans [1, 6].
+Code :
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+
+int main(void) {
+    srand(time(NULL));                 /* initialiser la graine une seule fois */
+    int de = rand() % 6 + 1;           /* entier entre 1 et 6 inclus */
+    double reel = (double) rand() / RAND_MAX;
+    printf("%d %f\n", de, reel);
+    return 0;
+}

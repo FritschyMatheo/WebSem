@@ -1,0 +1,29 @@
+Titre : Supprimer les doublons d'une liste
+Langage : c
+Question : Comment enlever les éléments en double d'une liste ?
+Mots-clés : doublons, doublon, dupliqués, répétitions, unique, distinct, supprimer, enlever, dédoublonner, liste, tableau, ensemble, set
+Explication : On parcourt la liste en gardant en mémoire les éléments déjà vus (dans un ensemble) et on ne conserve que ceux rencontrés pour la première fois, ce qui préserve l'ordre d'apparition. Sans ensemble en C standard, on vérifie la présence dans le tableau de sortie avec une boucle imbriquée.
+Code :
+#include <stdio.h>
+
+/* Copie les éléments dans "sortie" en ignorant ceux déjà présents. Renvoie la nouvelle taille. */
+int sans_doublons(int entree[], int taille, int sortie[]) {
+    int n = 0;
+    for (int i = 0; i < taille; i++) {
+        int deja_vu = 0;
+        for (int j = 0; j < n; j++) {
+            if (sortie[j] == entree[i]) { deja_vu = 1; break; }
+        }
+        if (!deja_vu) sortie[n++] = entree[i];
+    }
+    return n;
+}
+
+int main(void) {
+    int t[] = {1, 2, 2, 3, 1};
+    int s[5];
+    int n = sans_doublons(t, 5, s);
+    for (int i = 0; i < n; i++) printf("%d ", s[i]);  /* 1 2 3 */
+    printf("\n");
+    return 0;
+}

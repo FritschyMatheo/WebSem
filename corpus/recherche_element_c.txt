@@ -1,0 +1,21 @@
+Titre : Rechercher un élément dans une liste (recherche linéaire)
+Langage : c
+Question : Comment trouver la position d'un élément dans une liste ?
+Mots-clés : rechercher, recherche linéaire, séquentielle, trouver, position, indice, index, contient, appartient, présent, liste, tableau
+Explication : La recherche linéaire parcourt la liste du début à la fin et renvoie l'indice du premier élément égal à la valeur cherchée, ou -1 si la valeur est absente. Renvoyer -1 est la convention habituelle pour « non trouvé ».
+Code :
+#include <stdio.h>
+
+int rechercher(int tableau[], int taille, int valeur) {
+    for (int i = 0; i < taille; i++) {
+        if (tableau[i] == valeur) return i;
+    }
+    return -1;
+}
+
+int main(void) {
+    int t[] = {4, 8, 15, 16};
+    printf("%d\n", rechercher(t, 4, 15));  /* 2 */
+    printf("%d\n", rechercher(t, 4, 42));  /* -1 */
+    return 0;
+}

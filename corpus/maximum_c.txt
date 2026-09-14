@@ -1,0 +1,23 @@
+Titre : Maximum d'une liste
+Langage : c
+Question : Comment trouver le plus grand élément d'une liste ?
+Mots-clés : maximum, max, plus grand, valeur maximale, plus élevé, liste, tableau, nombres
+Explication : On suppose que le premier élément est le plus grand, puis on parcourt le reste de la liste en remplaçant ce candidat dès qu'on trouve un élément plus grand. Le tableau doit contenir au moins un élément.
+Code :
+#include <stdio.h>
+
+int maximum(int tableau[], int taille) {
+    int plus_grand = tableau[0];
+    for (int i = 1; i < taille; i++) {
+        if (tableau[i] > plus_grand) {
+            plus_grand = tableau[i];
+        }
+    }
+    return plus_grand;
+}
+
+int main(void) {
+    int t[] = {3, 9, 2, 7};
+    printf("%d\n", maximum(t, 4));  /* 9 */
+    return 0;
+}

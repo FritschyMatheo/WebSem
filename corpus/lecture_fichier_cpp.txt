@@ -1,0 +1,23 @@
+Titre : Lire un fichier texte ligne par ligne
+Langage : c++
+Question : Comment lire le contenu d'un fichier texte ?
+Mots-clés : lire, lecture, ouvrir, fichier, texte, ligne par ligne, read, open, entrée, parcourir un fichier
+Explication : On ouvre le fichier en lecture, on lit chaque ligne dans une boucle jusqu'à la fin du fichier, puis on referme le fichier ; il faut aussi gérer le cas où le fichier n'existe pas. std::getline lit une ligne à la fois ; le ifstream se referme tout seul à la fin de sa portée.
+Code :
+#include <iostream>
+#include <fstream>
+#include <string>
+
+int main() {
+    std::ifstream fichier("donnees.txt");
+    if (!fichier) {
+        std::cerr << "Impossible d'ouvrir le fichier" << std::endl;
+        return 1;
+    }
+    std::string ligne;
+    int numero = 1;
+    while (std::getline(fichier, ligne)) {
+        std::cout << numero++ << " " << ligne << std::endl;
+    }
+    return 0;
+}

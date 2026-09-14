@@ -1,0 +1,23 @@
+Titre : PGCD de deux nombres (algorithme d'Euclide)
+Langage : c++
+Question : Comment calculer le PGCD de deux entiers ?
+Mots-clés : pgcd, plus grand commun diviseur, euclide, gcd, diviseur, reste, modulo, deux nombres, entiers
+Explication : L'algorithme d'Euclide remplace (a, b) par (b, a mod b) tant que b n'est pas nul ; quand b vaut zéro, a est le plus grand commun diviseur. Depuis C++17, std::gcd est disponible dans <numeric>.
+Code :
+#include <iostream>
+#include <numeric>
+
+int pgcd(int a, int b) {
+    while (b != 0) {
+        int reste = a % b;
+        a = b;
+        b = reste;
+    }
+    return a;
+}
+
+int main() {
+    std::cout << pgcd(48, 18) << std::endl;      // 6
+    std::cout << std::gcd(48, 18) << std::endl;  // variante C++17
+    return 0;
+}

@@ -1,0 +1,15 @@
+Titre : Rechercher un élément dans une liste (recherche linéaire)
+Langage : python
+Question : Comment trouver la position d'un élément dans une liste ?
+Mots-clés : rechercher, recherche linéaire, séquentielle, trouver, position, indice, index, contient, appartient, présent, liste, tableau
+Explication : La recherche linéaire parcourt la liste du début à la fin et renvoie l'indice du premier élément égal à la valeur cherchée, ou -1 si la valeur est absente. liste.index(valeur) fait pareil mais lève une exception si absent ; « valeur in liste » teste juste la présence.
+Code :
+def rechercher(liste, valeur):
+    for indice, element in enumerate(liste):
+        if element == valeur:
+            return indice
+    return -1
+
+print(rechercher([4, 8, 15, 16], 15))  # 2
+print(rechercher([4, 8, 15, 16], 42))  # -1
+# Variante : liste.index(15), ou "15 in liste" pour tester la présence

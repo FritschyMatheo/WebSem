@@ -1,0 +1,10 @@
+# Bibliothèques utilisées dans le cours (toutes optionnelles : le chatbot
+# fonctionne en mode « à la main » sans elles, sauf numpy pour le Skip-gram).
+numpy
+scikit-learn
+nltk
+snowballstemmer
+rank_bm25
+gensim
+whoosh
+flask

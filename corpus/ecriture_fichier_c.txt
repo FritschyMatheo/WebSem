@@ -1,0 +1,19 @@
+Titre : Écrire dans un fichier texte
+Langage : c
+Question : Comment écrire du texte dans un fichier ?
+Mots-clés : écrire, écriture, enregistrer, sauvegarder, créer un fichier, write, fichier, texte, sortie, ajouter à la fin
+Explication : On ouvre le fichier en écriture (ce qui le crée ou l'écrase), on y écrit les lignes une à une, puis on le referme ; un mode « ajout » permet d'écrire à la suite du contenu existant sans l'écraser. Le mode "w" écrase, le mode "a" ajoute à la fin ; fprintf s'utilise comme printf.
+Code :
+#include <stdio.h>
+
+int main(void) {
+    FILE *f = fopen("sortie.txt", "w");  /* "a" pour ajouter à la fin */
+    if (f == NULL) {
+        perror("Impossible de créer le fichier");
+        return 1;
+    }
+    fprintf(f, "première ligne\n");
+    fprintf(f, "deuxième ligne\n");
+    fclose(f);
+    return 0;
+}

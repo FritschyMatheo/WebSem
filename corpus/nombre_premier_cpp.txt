@@ -1,0 +1,23 @@
+Titre : Tester si un nombre est premier
+Langage : c++
+Question : Comment savoir si un nombre est premier ?
+Mots-clés : premier, primalité, nombre premier, diviseur, divisible, modulo, prime, tester, vérifier
+Explication : Un nombre est premier s'il n'a aucun diviseur entre 2 et sa racine carrée ; on teste donc les diviseurs i tant que i × i ≤ n, ce qui évite de parcourir tous les entiers jusqu'à n. La fonction renvoie un bool.
+Code :
+#include <iostream>
+
+bool estPremier(int n) {
+    if (n < 2) return false;
+    for (int i = 2; i * i <= n; i++) {
+        if (n % i == 0) return false;
+    }
+    return true;
+}
+
+int main() {
+    for (int n = 0; n < 20; n++) {
+        if (estPremier(n)) std::cout << n << " ";  // 2 3 5 7 11 13 17 19
+    }
+    std::cout << std::endl;
+    return 0;
+}

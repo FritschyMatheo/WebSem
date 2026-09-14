@@ -1,0 +1,23 @@
+Titre : Moyenne des éléments d'une liste
+Langage : c++
+Question : Comment calculer la moyenne d'une liste de nombres ?
+Mots-clés : moyenne, average, mean, somme divisée, liste, tableau, nombres, statistique
+Explication : La moyenne est la somme des éléments divisée par leur nombre ; il faut penser au cas de la liste vide pour éviter une division par zéro. On calcule dans un double pour obtenir une division réelle et non entière.
+Code :
+#include <iostream>
+#include <vector>
+
+double moyenne(const std::vector<int>& v) {
+    if (v.empty()) return 0.0;
+    double total = 0;
+    for (int x : v) {
+        total += x;
+    }
+    return total / v.size();
+}
+
+int main() {
+    std::vector<int> v = {2, 4, 6};
+    std::cout << moyenne(v) << std::endl;  // 4
+    return 0;
+}

@@ -1,0 +1,21 @@
+Titre : Minimum d'une liste
+Langage : java
+Question : Comment trouver le plus petit élément d'une liste ?
+Mots-clés : minimum, min, plus petit, valeur minimale, plus bas, liste, tableau, nombres
+Explication : On suppose que le premier élément est le plus petit, puis on parcourt le reste de la liste en remplaçant ce candidat dès qu'on trouve un élément plus petit. Le tableau doit contenir au moins un élément.
+Code :
+public class Minimum {
+    static int minimum(int[] tableau) {
+        int plusPetit = tableau[0];
+        for (int i = 1; i < tableau.length; i++) {
+            if (tableau[i] < plusPetit) {
+                plusPetit = tableau[i];
+            }
+        }
+        return plusPetit;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(minimum(new int[]{3, 9, 2, 7})); // 2
+    }
+}

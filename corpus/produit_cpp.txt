@@ -1,0 +1,22 @@
+Titre : Produit des éléments d'une liste
+Langage : c++
+Question : Comment calculer le produit des nombres d'une liste ?
+Mots-clés : produit, multiplier, multiplication, fois, product, liste, tableau, nombres
+Explication : On parcourt la liste et on multiplie un accumulateur initialisé à un par chaque élément ; le résultat est le produit de tous les éléments. std::accumulate avec std::multiplies<int>() est une variante possible.
+Code :
+#include <iostream>
+#include <vector>
+
+long produit(const std::vector<int>& v) {
+    long resultat = 1;
+    for (int x : v) {
+        resultat *= x;
+    }
+    return resultat;
+}
+
+int main() {
+    std::vector<int> v = {1, 2, 3, 4};
+    std::cout << produit(v) << std::endl;  // 24
+    return 0;
+}

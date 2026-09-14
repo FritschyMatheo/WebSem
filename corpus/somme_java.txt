@@ -1,0 +1,19 @@
+Titre : Somme des éléments d'une liste
+Langage : java
+Question : Comment faire la somme des nombres d'une liste ?
+Mots-clés : somme, additionner, addition, total, cumul, sum, liste, tableau, nombres, ajouter
+Explication : On parcourt la liste et on ajoute chaque élément à un accumulateur initialisé à zéro ; à la fin, l'accumulateur contient le total. La boucle for-each (for (int x : tableau)) évite de manipuler les indices.
+Code :
+public class Somme {
+    static int somme(int[] tableau) {
+        int total = 0;
+        for (int x : tableau) {
+            total += x;
+        }
+        return total;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(somme(new int[]{1, 2, 3, 4})); // 10
+    }
+}

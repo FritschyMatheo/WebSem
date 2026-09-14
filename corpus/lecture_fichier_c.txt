@@ -1,0 +1,22 @@
+Titre : Lire un fichier texte ligne par ligne
+Langage : c
+Question : Comment lire le contenu d'un fichier texte ?
+Mots-clés : lire, lecture, ouvrir, fichier, texte, ligne par ligne, read, open, entrée, parcourir un fichier
+Explication : On ouvre le fichier en lecture, on lit chaque ligne dans une boucle jusqu'à la fin du fichier, puis on referme le fichier ; il faut aussi gérer le cas où le fichier n'existe pas. fgets lit une ligne à la fois dans un tampon de taille fixe ; fopen renvoie NULL en cas d'échec.
+Code :
+#include <stdio.h>
+
+int main(void) {
+    FILE *f = fopen("donnees.txt", "r");
+    if (f == NULL) {
+        perror("Impossible d'ouvrir le fichier");
+        return 1;
+    }
+    char ligne[256];
+    int numero = 1;
+    while (fgets(ligne, sizeof ligne, f) != NULL) {
+        printf("%d %s", numero++, ligne);
+    }
+    fclose(f);
+    return 0;
+}

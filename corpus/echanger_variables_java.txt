@@ -1,0 +1,15 @@
+Titre : Échanger le contenu de deux variables
+Langage : java
+Question : Comment échanger les valeurs de deux variables ?
+Mots-clés : échanger, échange, permuter, permutation, swap, intervertir, deux variables, temporaire, valeurs
+Explication : L'échange classique passe par une variable temporaire : on sauvegarde a, on copie b dans a, puis on remet la sauvegarde dans b ; pour que l'échange soit visible hors d'une fonction, il faut passer les variables par adresse ou par référence. Java passe les primitifs par valeur : une méthode ne peut pas échanger deux int de l'appelant, on échange donc sur place.
+Code :
+public class Echanger {
+    public static void main(String[] args) {
+        int a = 1, b = 2;
+        int tmp = a;   // Java passe les primitifs par valeur : on échange sur place
+        a = b;
+        b = tmp;
+        System.out.println(a + " " + b); // 2 1
+    }
+}

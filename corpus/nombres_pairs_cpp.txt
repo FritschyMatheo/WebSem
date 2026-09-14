@@ -1,0 +1,20 @@
+Titre : Filtrer les nombres pairs d'une liste
+Langage : c++
+Question : Comment garder seulement les nombres pairs d'une liste ?
+Mots-clés : pairs, pair, impairs, filtrer, filtre, sélectionner, modulo, divisible par deux, liste, tableau, nombres, filter
+Explication : Un nombre est pair si le reste de sa division par 2 vaut zéro (n % 2 == 0) ; on parcourt la liste et on ne garde que les éléments qui vérifient cette condition. std::copy_if de <algorithm> copie les éléments qui vérifient un prédicat.
+Code :
+#include <iostream>
+#include <vector>
+#include <algorithm>
+#include <iterator>
+
+int main() {
+    std::vector<int> nombres = {1, 2, 3, 4, 5, 6};
+    std::vector<int> pairs;
+    std::copy_if(nombres.begin(), nombres.end(), std::back_inserter(pairs),
+                 [](int n) { return n % 2 == 0; });
+    for (int n : pairs) std::cout << n << " ";  // 2 4 6
+    std::cout << std::endl;
+    return 0;
+}

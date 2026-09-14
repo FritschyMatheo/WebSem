@@ -1,0 +1,24 @@
+Titre : Tester si une chaîne est un palindrome
+Langage : c
+Question : Comment vérifier qu'un mot est un palindrome ?
+Mots-clés : palindrome, symétrique, se lit dans les deux sens, kayak, chaîne, string, mot, tester, vérifier
+Explication : Un palindrome se lit de la même façon dans les deux sens : on compare le premier caractère avec le dernier, le deuxième avec l'avant-dernier, et ainsi de suite jusqu'au milieu. La fonction renvoie 1 pour vrai et 0 pour faux, le C n'ayant pas de type booléen sans <stdbool.h>.
+Code :
+#include <stdio.h>
+#include <string.h>
+
+int est_palindrome(const char *s) {
+    int i = 0, j = strlen(s) - 1;
+    while (i < j) {
+        if (s[i] != s[j]) return 0;
+        i++;
+        j--;
+    }
+    return 1;
+}
+
+int main(void) {
+    printf("%d\n", est_palindrome("kayak"));   /* 1 */
+    printf("%d\n", est_palindrome("python"));  /* 0 */
+    return 0;
+}

@@ -1,0 +1,26 @@
+Titre : Inverser une chaîne de caractères
+Langage : c
+Question : Comment inverser une chaîne de caractères ?
+Mots-clés : inverser, inversion, renverser, retourner, à l'envers, miroir, reverse, chaîne, string, texte, caractères
+Explication : On lit les caractères de la fin vers le début (ou on échange le premier avec le dernier, le deuxième avec l'avant-dernier, etc.) pour construire la chaîne inversée. On échange les caractères en place, en partant des deux extrémités.
+Code :
+#include <stdio.h>
+#include <string.h>
+
+void inverser(char *s) {
+    int i = 0, j = strlen(s) - 1;
+    while (i < j) {
+        char tmp = s[i];
+        s[i] = s[j];
+        s[j] = tmp;
+        i++;
+        j--;
+    }
+}
+
+int main(void) {
+    char s[] = "bonjour";
+    inverser(s);
+    printf("%s\n", s);  /* ruojnob */
+    return 0;
+}

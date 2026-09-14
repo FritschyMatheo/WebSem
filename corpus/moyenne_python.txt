@@ -1,0 +1,13 @@
+Titre : Moyenne des éléments d'une liste
+Langage : python
+Question : Comment calculer la moyenne d'une liste de nombres ?
+Mots-clés : moyenne, average, mean, somme divisée, liste, tableau, nombres, statistique
+Explication : La moyenne est la somme des éléments divisée par leur nombre ; il faut penser au cas de la liste vide pour éviter une division par zéro. Le module statistics fournit statistics.mean().
+Code :
+def moyenne(liste):
+    if not liste:
+        return 0.0
+    return sum(liste) / len(liste)
+
+print(moyenne([2, 4, 6]))  # 4.0
+# Variante : import statistics ; statistics.mean([2, 4, 6])

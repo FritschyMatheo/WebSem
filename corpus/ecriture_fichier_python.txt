@@ -1,0 +1,13 @@
+Titre : Écrire dans un fichier texte
+Langage : python
+Question : Comment écrire du texte dans un fichier ?
+Mots-clés : écrire, écriture, enregistrer, sauvegarder, créer un fichier, write, fichier, texte, sortie, ajouter à la fin
+Explication : On ouvre le fichier en écriture (ce qui le crée ou l'écrase), on y écrit les lignes une à une, puis on le referme ; un mode « ajout » permet d'écrire à la suite du contenu existant sans l'écraser. Le mode "w" écrase, le mode "a" ajoute à la fin.
+Code :
+lignes = ["première ligne", "deuxième ligne"]
+with open("sortie.txt", "w", encoding="utf-8") as fichier:
+    for ligne in lignes:
+        fichier.write(ligne + "\n")
+
+# Mode "a" (append) pour ajouter à la fin sans écraser :
+# with open("sortie.txt", "a", encoding="utf-8") as fichier: ...

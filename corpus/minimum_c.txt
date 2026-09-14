@@ -1,0 +1,23 @@
+Titre : Minimum d'une liste
+Langage : c
+Question : Comment trouver le plus petit élément d'une liste ?
+Mots-clés : minimum, min, plus petit, valeur minimale, plus bas, liste, tableau, nombres
+Explication : On suppose que le premier élément est le plus petit, puis on parcourt le reste de la liste en remplaçant ce candidat dès qu'on trouve un élément plus petit. Le tableau doit contenir au moins un élément.
+Code :
+#include <stdio.h>
+
+int minimum(int tableau[], int taille) {
+    int plus_petit = tableau[0];
+    for (int i = 1; i < taille; i++) {
+        if (tableau[i] < plus_petit) {
+            plus_petit = tableau[i];
+        }
+    }
+    return plus_petit;
+}
+
+int main(void) {
+    int t[] = {3, 9, 2, 7};
+    printf("%d\n", minimum(t, 4));  /* 2 */
+    return 0;
+}

@@ -1,0 +1,14 @@
+Titre : Élever un nombre à une puissance
+Langage : python
+Question : Comment calculer une puissance (base exposant) ?
+Mots-clés : puissance, exposant, élever, carré, cube, pow, power, multiplication répétée, nombre
+Explication : Élever une base à un exposant entier revient à multiplier la base par elle-même exposant fois ; une boucle suffit, et les bibliothèques standard proposent une fonction pow pour les cas généraux (exposants réels). L'opérateur ** et la fonction pow() sont intégrés au langage.
+Code :
+def puissance(base, exposant):
+    resultat = 1
+    for _ in range(exposant):
+        resultat *= base
+    return resultat
+
+print(puissance(2, 10))  # 1024
+# Variante : 2 ** 10 ou pow(2, 10)

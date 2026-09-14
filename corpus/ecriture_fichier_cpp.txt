@@ -1,0 +1,14 @@
+Titre : Écrire dans un fichier texte
+Langage : c++
+Question : Comment écrire du texte dans un fichier ?
+Mots-clés : écrire, écriture, enregistrer, sauvegarder, créer un fichier, write, fichier, texte, sortie, ajouter à la fin
+Explication : On ouvre le fichier en écriture (ce qui le crée ou l'écrase), on y écrit les lignes une à une, puis on le referme ; un mode « ajout » permet d'écrire à la suite du contenu existant sans l'écraser. std::ofstream s'utilise comme std::cout ; le drapeau std::ios::app ouvre en mode ajout.
+Code :
+#include <fstream>
+
+int main() {
+    std::ofstream fichier("sortie.txt");  // std::ofstream f("sortie.txt", std::ios::app) pour ajouter
+    fichier << "première ligne" << std::endl;
+    fichier << "deuxième ligne" << std::endl;
+    return 0;
+}

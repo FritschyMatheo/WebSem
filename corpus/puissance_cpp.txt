@@ -1,0 +1,22 @@
+Titre : Élever un nombre à une puissance
+Langage : c++
+Question : Comment calculer une puissance (base exposant) ?
+Mots-clés : puissance, exposant, élever, carré, cube, pow, power, multiplication répétée, nombre
+Explication : Élever une base à un exposant entier revient à multiplier la base par elle-même exposant fois ; une boucle suffit, et les bibliothèques standard proposent une fonction pow pour les cas généraux (exposants réels). std::pow de <cmath> renvoie un double.
+Code :
+#include <iostream>
+#include <cmath>
+
+long puissance(int base, int exposant) {
+    long resultat = 1;
+    for (int i = 0; i < exposant; i++) {
+        resultat *= base;
+    }
+    return resultat;
+}
+
+int main() {
+    std::cout << puissance(2, 10) << std::endl;  // 1024
+    std::cout << std::pow(2, 10) << std::endl;   // 1024 (variante)
+    return 0;
+}

@@ -1,0 +1,22 @@
+Titre : Compter les occurrences des mots d'un texte
+Langage : java
+Question : Comment compter le nombre de fois que chaque mot apparaît dans un texte ?
+Mots-clés : compter, occurrences, fréquence, dictionnaire, table de hachage, map, mots, texte, comptage, histogramme
+Explication : On découpe le texte en mots puis on utilise un dictionnaire (table associative) mot → compteur : pour chaque mot rencontré on incrémente son compteur, en le créant à zéro s'il n'existe pas encore. HashMap.getOrDefault(mot, 0) renvoie 0 si le mot est absent.
+Code :
+import java.util.HashMap;
+import java.util.Map;
+
+public class CompterMots {
+    static Map<String, Integer> compterMots(String texte) {
+        Map<String, Integer> compteur = new HashMap<>();
+        for (String mot : texte.toLowerCase().split("\\s+")) {
+            compteur.put(mot, compteur.getOrDefault(mot, 0) + 1);
+        }
+        return compteur;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(compterMots("le chat et le chien")); // {le=2, chat=1, et=1, chien=1}
+    }
+}

@@ -1,0 +1,27 @@
+Titre : Compter les occurrences des mots d'un texte
+Langage : c
+Question : Comment compter le nombre de fois que chaque mot apparaît dans un texte ?
+Mots-clés : compter, occurrences, fréquence, dictionnaire, table de hachage, map, mots, texte, comptage, histogramme
+Explication : On découpe le texte en mots puis on utilise un dictionnaire (table associative) mot → compteur : pour chaque mot rencontré on incrémente son compteur, en le créant à zéro s'il n'existe pas encore. Le C standard n'a pas de table de hachage : l'exemple compte les occurrences d'un seul mot donné avec strtok et strcmp.
+Code :
+#include <stdio.h>
+#include <string.h>
+
+/* Compte les occurrences d'un mot donné (pas de table de hachage en C standard). */
+int compter_mot(const char *texte, const char *cible) {
+    char copie[256];
+    strncpy(copie, texte, sizeof copie - 1);
+    copie[sizeof copie - 1] = '\0';
+    int compte = 0;
+    char *mot = strtok(copie, " ");
+    while (mot != NULL) {
+        if (strcmp(mot, cible) == 0) compte++;
+        mot = strtok(NULL, " ");
+    }
+    return compte;
+}
+
+int main(void) {
+    printf("%d\n", compter_mot("le chat et le chien", "le"));  /* 2 */
+    return 0;
+}

@@ -1,0 +1,13 @@
+Titre : Calculer une factorielle
+Langage : python
+Question : Comment calculer la factorielle d'un nombre ?
+Mots-clés : factorielle, factorial, n!, récursif, récursion, récursivité, produit des entiers, nombre
+Explication : La factorielle de n est le produit 1 × 2 × ... × n ; on l'écrit naturellement de façon récursive : n! = n × (n-1)! avec 0! = 1! = 1. math.factorial(n) existe dans la bibliothèque standard.
+Code :
+def factorielle(n):
+    if n <= 1:
+        return 1
+    return n * factorielle(n - 1)
+
+print(factorielle(5))  # 120
+# Variante : import math ; math.factorial(5)

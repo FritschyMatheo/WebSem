@@ -1,0 +1,17 @@
+Titre : Tester si un nombre est premier
+Langage : python
+Question : Comment savoir si un nombre est premier ?
+Mots-clés : premier, primalité, nombre premier, diviseur, divisible, modulo, prime, tester, vérifier
+Explication : Un nombre est premier s'il n'a aucun diviseur entre 2 et sa racine carrée ; on teste donc les diviseurs i tant que i × i ≤ n, ce qui évite de parcourir tous les entiers jusqu'à n. L'opérateur % donne le reste de la division entière.
+Code :
+def est_premier(n):
+    if n < 2:
+        return False
+    i = 2
+    while i * i <= n:
+        if n % i == 0:
+            return False
+        i += 1
+    return True
+
+print([n for n in range(20) if est_premier(n)])  # [2, 3, 5, 7, 11, 13, 17, 19]

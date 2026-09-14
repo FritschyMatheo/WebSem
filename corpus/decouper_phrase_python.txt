@@ -1,0 +1,11 @@
+Titre : Découper une phrase en mots
+Langage : python
+Question : Comment découper une phrase en une liste de mots ?
+Mots-clés : découper, séparer, split, mots, phrase, tokeniser, espaces, séparateur, chaîne, string, liste de mots
+Explication : On coupe la chaîne à chaque espace (ou autre séparateur) pour obtenir une liste de mots ; c'est la première étape de tout traitement de texte, y compris la tokenisation vue en cours. split() sans argument coupe sur les espaces multiples ; split(",") coupe sur un autre séparateur.
+Code :
+phrase = "le chat dort sur le canapé"
+mots = phrase.split()          # découpe sur les espaces
+print(mots)                    # ['le', 'chat', 'dort', 'sur', 'le', 'canapé']
+print(len(mots))               # 6
+print("a,b,c".split(","))      # ['a', 'b', 'c'] avec un autre séparateur

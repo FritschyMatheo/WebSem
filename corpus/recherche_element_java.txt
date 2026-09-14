@@ -1,0 +1,20 @@
+Titre : Rechercher un élément dans une liste (recherche linéaire)
+Langage : java
+Question : Comment trouver la position d'un élément dans une liste ?
+Mots-clés : rechercher, recherche linéaire, séquentielle, trouver, position, indice, index, contient, appartient, présent, liste, tableau
+Explication : La recherche linéaire parcourt la liste du début à la fin et renvoie l'indice du premier élément égal à la valeur cherchée, ou -1 si la valeur est absente. Pour une List, indexOf(valeur) et contains(valeur) existent déjà.
+Code :
+public class Rechercher {
+    static int rechercher(int[] tableau, int valeur) {
+        for (int i = 0; i < tableau.length; i++) {
+            if (tableau[i] == valeur) return i;
+        }
+        return -1;
+    }
+
+    public static void main(String[] args) {
+        int[] t = {4, 8, 15, 16};
+        System.out.println(rechercher(t, 15)); // 2
+        System.out.println(rechercher(t, 42)); // -1
+    }
+}

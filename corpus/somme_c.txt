@@ -1,0 +1,21 @@
+Titre : Somme des éléments d'une liste
+Langage : c
+Question : Comment faire la somme des nombres d'une liste ?
+Mots-clés : somme, additionner, addition, total, cumul, sum, liste, tableau, nombres, ajouter
+Explication : On parcourt la liste et on ajoute chaque élément à un accumulateur initialisé à zéro ; à la fin, l'accumulateur contient le total. En C, il faut passer la taille du tableau en paramètre car un tableau ne connaît pas sa longueur.
+Code :
+#include <stdio.h>
+
+int somme(int tableau[], int taille) {
+    int total = 0;
+    for (int i = 0; i < taille; i++) {
+        total += tableau[i];
+    }
+    return total;
+}
+
+int main(void) {
+    int t[] = {1, 2, 3, 4};
+    printf("%d\n", somme(t, 4));  /* 10 */
+    return 0;
+}

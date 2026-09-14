@@ -1,0 +1,22 @@
+Titre : Tester si une chaîne est un palindrome
+Langage : java
+Question : Comment vérifier qu'un mot est un palindrome ?
+Mots-clés : palindrome, symétrique, se lit dans les deux sens, kayak, chaîne, string, mot, tester, vérifier
+Explication : Un palindrome se lit de la même façon dans les deux sens : on compare le premier caractère avec le dernier, le deuxième avec l'avant-dernier, et ainsi de suite jusqu'au milieu. charAt(i) permet d'accéder au i-ème caractère.
+Code :
+public class Palindrome {
+    static boolean estPalindrome(String s) {
+        int i = 0, j = s.length() - 1;
+        while (i < j) {
+            if (s.charAt(i) != s.charAt(j)) return false;
+            i++;
+            j--;
+        }
+        return true;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(estPalindrome("kayak"));  // true
+        System.out.println(estPalindrome("python")); // false
+    }
+}

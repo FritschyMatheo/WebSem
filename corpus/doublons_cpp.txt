@@ -1,0 +1,26 @@
+Titre : Supprimer les doublons d'une liste
+Langage : c++
+Question : Comment enlever les éléments en double d'une liste ?
+Mots-clés : doublons, doublon, dupliqués, répétitions, unique, distinct, supprimer, enlever, dédoublonner, liste, tableau, ensemble, set
+Explication : On parcourt la liste en gardant en mémoire les éléments déjà vus (dans un ensemble) et on ne conserve que ceux rencontrés pour la première fois, ce qui préserve l'ordre d'apparition. std::set::insert renvoie une paire dont le second membre indique si l'élément était nouveau.
+Code :
+#include <iostream>
+#include <vector>
+#include <set>
+
+std::vector<int> sansDoublons(const std::vector<int>& v) {
+    std::vector<int> resultat;
+    std::set<int> vus;
+    for (int x : v) {
+        if (vus.insert(x).second) {  // second vaut true si x n'était pas déjà présent
+            resultat.push_back(x);
+        }
+    }
+    return resultat;
+}
+
+int main() {
+    for (int x : sansDoublons({1, 2, 2, 3, 1})) std::cout << x << " ";  // 1 2 3
+    std::cout << std::endl;
+    return 0;
+}

@@ -1,0 +1,16 @@
+Titre : Générer un nombre aléatoire
+Langage : java
+Question : Comment tirer un nombre aléatoire entre 1 et 6 ?
+Mots-clés : aléatoire, hasard, random, tirer, tirage, dé, générer, nombre, entier, graine, seed
+Explication : On utilise le générateur pseudo-aléatoire de la bibliothèque standard, initialisé avec une graine (souvent l'heure courante) pour obtenir des tirages différents à chaque exécution, puis on ramène le résultat dans l'intervalle voulu. nextInt(6) renvoie un entier de 0 à 5, d'où le + 1 ; Math.random() renvoie un double dans [0, 1[.
+Code :
+import java.util.Random;
+
+public class Aleatoire {
+    public static void main(String[] args) {
+        Random generateur = new Random();
+        int de = generateur.nextInt(6) + 1;    // entier entre 1 et 6 inclus
+        double reel = generateur.nextDouble();  // réel entre 0.0 et 1.0
+        System.out.println(de + " " + reel);    // ou Math.random()
+    }
+}

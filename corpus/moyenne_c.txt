@@ -1,0 +1,22 @@
+Titre : Moyenne des éléments d'une liste
+Langage : c
+Question : Comment calculer la moyenne d'une liste de nombres ?
+Mots-clés : moyenne, average, mean, somme divisée, liste, tableau, nombres, statistique
+Explication : La moyenne est la somme des éléments divisée par leur nombre ; il faut penser au cas de la liste vide pour éviter une division par zéro. On calcule dans un double pour obtenir une division réelle et non entière.
+Code :
+#include <stdio.h>
+
+double moyenne(int tableau[], int taille) {
+    if (taille == 0) return 0.0;
+    double total = 0;
+    for (int i = 0; i < taille; i++) {
+        total += tableau[i];
+    }
+    return total / taille;
+}
+
+int main(void) {
+    int t[] = {2, 4, 6};
+    printf("%.2f\n", moyenne(t, 3));  /* 4.00 */
+    return 0;
+}

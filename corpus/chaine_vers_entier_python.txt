@@ -1,0 +1,16 @@
+Titre : Convertir une chaîne de caractères en entier
+Langage : python
+Question : Comment convertir une chaîne de caractères en nombre entier ?
+Mots-clés : convertir, conversion, chaîne, string, entier, int, nombre, parser, parse, transformer, texte en nombre, cast
+Explication : Chaque langage fournit une fonction de conversion texte → entier ; il faut prévoir le cas où le texte n'est pas un nombre valide, qui déclenche une erreur ou renvoie une valeur particulière. int() lève ValueError si le texte n'est pas un entier ; float() convertit en nombre décimal.
+Code :
+texte = "42"
+nombre = int(texte)
+print(nombre + 1)  # 43
+
+# Gérer une chaîne invalide
+try:
+    int("abc")
+except ValueError:
+    print("Ce n'est pas un entier")
+# float("3.14") pour un nombre décimal

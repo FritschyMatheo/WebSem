@@ -1,0 +1,22 @@
+Titre : Convertir une chaîne de caractères en entier
+Langage : c
+Question : Comment convertir une chaîne de caractères en nombre entier ?
+Mots-clés : convertir, conversion, chaîne, string, entier, int, nombre, parser, parse, transformer, texte en nombre, cast
+Explication : Chaque langage fournit une fonction de conversion texte → entier ; il faut prévoir le cas où le texte n'est pas un nombre valide, qui déclenche une erreur ou renvoie une valeur particulière. atoi ne signale pas les erreurs ; strtol permet de vérifier où la lecture s'est arrêtée.
+Code :
+#include <stdio.h>
+#include <stdlib.h>
+
+int main(void) {
+    const char *texte = "42";
+    int nombre = atoi(texte);          /* simple mais sans détection d'erreur */
+    printf("%d\n", nombre + 1);        /* 43 */
+
+    char *fin;
+    long valeur = strtol("abc", &fin, 10);
+    if (*fin != '\0') {
+        printf("Ce n'est pas un entier\n");
+    }
+    (void) valeur;
+    return 0;
+}

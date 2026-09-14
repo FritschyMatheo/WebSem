@@ -1,0 +1,11 @@
+Titre : Inverser une chaîne de caractères
+Langage : python
+Question : Comment inverser une chaîne de caractères ?
+Mots-clés : inverser, inversion, renverser, retourner, à l'envers, miroir, reverse, chaîne, string, texte, caractères
+Explication : On lit les caractères de la fin vers le début (ou on échange le premier avec le dernier, le deuxième avec l'avant-dernier, etc.) pour construire la chaîne inversée. La tranche [::-1] parcourt la chaîne avec un pas de -1.
+Code :
+def inverser(chaine):
+    return chaine[::-1]
+
+print(inverser("bonjour"))  # ruojnob
+# Variante : "".join(reversed("bonjour"))

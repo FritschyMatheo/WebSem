@@ -1,0 +1,24 @@
+Titre : Recherche dichotomique dans une liste triée
+Langage : c
+Question : Comment faire une recherche dichotomique (binaire) dans un tableau trié ?
+Mots-clés : dichotomie, dichotomique, binaire, binary search, recherche rapide, liste triée, tableau trié, milieu, logarithmique
+Explication : Dans une liste triée, on compare la valeur cherchée à l'élément du milieu : si elle est plus petite on continue dans la moitié gauche, sinon dans la moitié droite, en divisant l'intervalle par deux à chaque étape (complexité O(log n)). bsearch() de <stdlib.h> est la version de la bibliothèque standard.
+Code :
+#include <stdio.h>
+
+int recherche_dichotomique(int t[], int n, int valeur) {
+    int gauche = 0, droite = n - 1;
+    while (gauche <= droite) {
+        int milieu = (gauche + droite) / 2;
+        if (t[milieu] == valeur) return milieu;
+        if (t[milieu] < valeur) gauche = milieu + 1;
+        else droite = milieu - 1;
+    }
+    return -1;
+}
+
+int main(void) {
+    int t[] = {1, 3, 5, 7, 9, 11};
+    printf("%d\n", recherche_dichotomique(t, 6, 7));  /* 3 */
+    return 0;
+}
