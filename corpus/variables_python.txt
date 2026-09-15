@@ -1,0 +1,15 @@
+Titre : Déclarer des variables et les types de base
+Langage : python
+Question : Comment déclarer une variable et quels sont les types de base ?
+Mots-clés : variable, variables, déclarer, déclaration, type, types, entier, int, réel, float, double, chaîne, string, booléen, bool, boolean, caractère, char, affectation, affecter, valeur, constante
+Explication : Une variable est un nom associé à une valeur en mémoire. On la déclare (avec son type dans les langages typés statiquement), on lui affecte une valeur avec =, et on peut la modifier ensuite. Les types de base sont l'entier, le réel, le booléen, le caractère et la chaîne de caractères. Le type est déduit de la valeur (typage dynamique) ; type(x) l'affiche. Une constante n'est qu'une convention : NOM_EN_MAJUSCULES.
+Code :
+age = 20                 # entier (int)
+taille = 1.75            # réel (float)
+nom = "Alice"            # chaîne (str)
+majeur = True            # booléen (bool)
+PI = 3.14159             # constante : par convention, en majuscules
+
+age = age + 1            # une variable peut changer de valeur
+print(nom, age, taille, majeur)
+print(type(age), type(nom))   # <class 'int'> <class 'str'>

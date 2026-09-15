@@ -1,0 +1,16 @@
+Titre : Créer et parcourir un tableau (liste)
+Langage : python
+Question : Comment créer un tableau, accéder à un élément par son indice et connaître sa taille ?
+Mots-clés : tableau, tableaux, liste, array, vector, arraylist, créer, déclarer, indice, index, élément, accès, taille, longueur, length, len, size, ajouter, append, parcourir, case, collection
+Explication : Un tableau range plusieurs valeurs du même type sous un seul nom ; chaque valeur a un indice qui commence à 0, et le dernier indice vaut taille moins 1. On lit ou modifie une case avec tableau[i], on obtient la taille avec la fonction dédiée, et on parcourt toutes les cases avec une boucle. Accéder hors des bornes est une erreur. La liste est dynamique : append() ajoute à la fin, len() donne la taille, les indices négatifs comptent depuis la fin (liste[-1]).
+Code :
+notes = [12, 15, 9]          # création
+notes.append(18)             # ajout en fin : [12, 15, 9, 18]
+print(notes[0], notes[-1])   # premier (indice 0) et dernier élément : 12 18
+notes[1] = 16                # modification
+print(len(notes))            # taille : 4
+
+for i in range(len(notes)):  # parcours par indice
+    print(i, notes[i])
+for n in notes:              # parcours direct des valeurs
+    print(n)

@@ -1,0 +1,19 @@
+Titre : Choix multiple avec switch (match)
+Langage : python
+Question : Comment choisir entre plusieurs cas selon la valeur d'une variable, par exemple un menu ?
+Mots-clés : switch, case, match, choix multiple, cas, menu, sélection, selon, aiguillage, default, plusieurs cas, jour de la semaine
+Explication : Quand une variable peut prendre plusieurs valeurs connues, une cascade de if devient lourde : switch compare la valeur à chaque case et exécute le bloc correspondant, avec un cas default pour toutes les autres valeurs. Exemple : afficher le nom du jour à partir de son numéro. match ... case existe depuis Python 3.10 (case _ est le cas par défaut) ; avant, on utilise if ... elif ou un dictionnaire.
+Code :
+jour = 3
+
+match jour:                       # Python 3.10+
+    case 1:
+        print("lundi")
+    case 2:
+        print("mardi")
+    case 3:
+        print("mercredi")
+    case 6 | 7:                   # plusieurs valeurs pour un même cas
+        print("week-end")
+    case _:                       # cas par défaut
+        print("jour inconnu")

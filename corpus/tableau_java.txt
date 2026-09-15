@@ -1,0 +1,24 @@
+Titre : Créer et parcourir un tableau (liste)
+Langage : java
+Question : Comment créer un tableau, accéder à un élément par son indice et connaître sa taille ?
+Mots-clés : tableau, tableaux, liste, array, vector, arraylist, créer, déclarer, indice, index, élément, accès, taille, longueur, length, len, size, ajouter, append, parcourir, case, collection
+Explication : Un tableau range plusieurs valeurs du même type sous un seul nom ; chaque valeur a un indice qui commence à 0, et le dernier indice vaut taille moins 1. On lit ou modifie une case avec tableau[i], on obtient la taille avec la fonction dédiée, et on parcourt toutes les cases avec une boucle. Accéder hors des bornes est une erreur. Taille fixe (tableau.length) ; pour une taille variable, ArrayList<Integer> avec add(), get(i) et size().
+Code :
+import java.util.ArrayList;
+
+public class Tableau {
+    public static void main(String[] args) {
+        int[] notes = {12, 15, 9, 18};                     // taille fixe
+        System.out.println(notes[0] + " " + notes[notes.length - 1]);   // 12 18
+        notes[1] = 16;                                     // modification
+
+        for (int i = 0; i < notes.length; i++) {           // parcours par indice
+            System.out.println(i + " : " + notes[i]);
+        }
+
+        ArrayList<Integer> liste = new ArrayList<>();      // taille variable
+        liste.add(12);
+        liste.add(15);
+        System.out.println(liste.get(0) + " " + liste.size());   // 12 2
+    }
+}

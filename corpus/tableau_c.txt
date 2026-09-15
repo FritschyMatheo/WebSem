@@ -1,0 +1,20 @@
+Titre : Créer et parcourir un tableau (liste)
+Langage : c
+Question : Comment créer un tableau, accéder à un élément par son indice et connaître sa taille ?
+Mots-clés : tableau, tableaux, liste, array, vector, arraylist, créer, déclarer, indice, index, élément, accès, taille, longueur, length, len, size, ajouter, append, parcourir, case, collection
+Explication : Un tableau range plusieurs valeurs du même type sous un seul nom ; chaque valeur a un indice qui commence à 0, et le dernier indice vaut taille moins 1. On lit ou modifie une case avec tableau[i], on obtient la taille avec la fonction dédiée, et on parcourt toutes les cases avec une boucle. Accéder hors des bornes est une erreur. La taille est fixée à la déclaration et le tableau ne la connaît pas : sizeof(t) / sizeof(t[0]) la calcule dans la fonction où il est déclaré ; aucune vérification des bornes.
+Code :
+#include <stdio.h>
+
+int main(void) {
+    int notes[4] = {12, 15, 9, 18};                 /* taille fixée à la déclaration */
+    int taille = sizeof(notes) / sizeof(notes[0]);  /* 4 */
+
+    printf("%d %d\n", notes[0], notes[taille - 1]); /* premier et dernier : 12 18 */
+    notes[1] = 16;                                  /* modification */
+
+    for (int i = 0; i < taille; i++) {              /* parcours par indice */
+        printf("%d : %d\n", i, notes[i]);
+    }
+    return 0;
+}

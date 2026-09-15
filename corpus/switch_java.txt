@@ -1,0 +1,19 @@
+Titre : Choix multiple avec switch (match)
+Langage : java
+Question : Comment choisir entre plusieurs cas selon la valeur d'une variable, par exemple un menu ?
+Mots-clés : switch, case, match, choix multiple, cas, menu, sélection, selon, aiguillage, default, plusieurs cas, jour de la semaine
+Explication : Quand une variable peut prendre plusieurs valeurs connues, une cascade de if devient lourde : switch compare la valeur à chaque case et exécute le bloc correspondant, avec un cas default pour toutes les autres valeurs. Exemple : afficher le nom du jour à partir de son numéro. Depuis Java 14, la forme case 1 -> ... évite les break ; switch accepte aussi les String et les enum.
+Code :
+public class Switch {
+    public static void main(String[] args) {
+        int jour = 3;
+
+        switch (jour) {                     // forme « flèche » (Java 14+) : pas de break
+            case 1 -> System.out.println("lundi");
+            case 2 -> System.out.println("mardi");
+            case 3 -> System.out.println("mercredi");
+            case 6, 7 -> System.out.println("week-end");
+            default -> System.out.println("jour inconnu");
+        }
+    }
+}

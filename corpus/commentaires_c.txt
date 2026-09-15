@@ -1,0 +1,16 @@
+Titre : Écrire des commentaires dans le code
+Langage : c
+Question : Comment mettre un commentaire dans le code ?
+Mots-clés : commentaire, commentaires, commenter, annoter, annotation, documentation, documenter, docstring, javadoc, remarque, ignoré, désactiver du code
+Explication : Un commentaire est un texte ignoré par le compilateur ou l'interpréteur : il explique le pourquoi du code aux humains, documente une fonction ou désactive temporairement une ligne. Il existe des commentaires de fin de ligne et des commentaires de bloc sur plusieurs lignes. /* ... */ pour un bloc, // pour la fin de ligne (depuis C99) ; les commentaires de bloc ne s'imbriquent pas.
+Code :
+#include <stdio.h>
+
+/* Un commentaire de bloc : peut s'étendre
+   sur plusieurs lignes */
+int main(void) {
+    int x = 1;   // commentaire de fin de ligne (C99)
+    /* printf("cette ligne est désactivée\n"); */
+    printf("%d\n", x);
+    return 0;
+}

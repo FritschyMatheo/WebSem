@@ -1,0 +1,24 @@
+Titre : Tester une condition avec if, else if et else
+Langage : c++
+Question : Comment exécuter du code seulement si une condition est vraie ?
+Mots-clés : condition, conditions, if, else, elif, sinon, si, alors, test, tester, comparer, comparaison, booléen, vrai, faux, opérateurs logiques, and, or, not, branchement, signe d'un nombre
+Explication : L'instruction if évalue une condition (une expression booléenne construite avec les comparaisons ==, !=, <, >, <=, >= et les opérateurs logiques et, ou, non) ; si elle est vraie, le bloc qui suit est exécuté, sinon on passe au else if suivant, ou au else final. Exemple : dire si un nombre est négatif, nul ou positif. Comme en C ; le type bool existe nativement et les mots and, or, not sont acceptés à la place de &&, ||, !.
+Code :
+#include <iostream>
+
+int main() {
+    int n = 7;
+
+    if (n < 0) {
+        std::cout << "négatif" << std::endl;
+    } else if (n == 0) {
+        std::cout << "nul" << std::endl;
+    } else {
+        std::cout << "positif" << std::endl;
+    }
+
+    if (n % 2 == 0 && n > 10) {   // opérateurs logiques : &&, ||, !
+        std::cout << "pair et plus grand que 10" << std::endl;
+    }
+    return 0;
+}

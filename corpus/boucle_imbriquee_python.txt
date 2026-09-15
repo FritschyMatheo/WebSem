@@ -1,0 +1,10 @@
+Titre : Boucles imbriquées (table de multiplication)
+Langage : python
+Question : Comment afficher une table de multiplication avec deux boucles imbriquées ?
+Mots-clés : boucles imbriquées, imbriquer, imbriquée, imbriquées, double boucle, table de multiplication, grille, matrice, lignes, colonnes, deux dimensions
+Explication : Une boucle placée dans une autre : pour chaque tour de la boucle externe (une ligne), la boucle interne parcourt toutes les colonnes. Le nombre total de tours est le produit des deux ; c'est le schéma pour parcourir une grille, une matrice ou comparer chaque paire d'éléments. print(..., end='') évite le retour à la ligne entre les colonnes ; le print() vide termine la ligne.
+Code :
+for ligne in range(1, 6):            # boucle externe : les lignes
+    for colonne in range(1, 6):      # boucle interne : les colonnes
+        print(f"{ligne * colonne:4d}", end="")
+    print()                          # fin de la ligne

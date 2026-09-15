@@ -1,0 +1,20 @@
+Titre : Boucle for : répéter un nombre de fois connu
+Langage : c
+Question : Comment répéter une instruction un nombre de fois donné, par exemple compter de 1 à 10 ?
+Mots-clés : boucle, boucles, for, pour, répéter, répétition, itération, itérer, compteur, compter, indice, range, de 1 à 10, parcourir, nombre de fois, incrémenter
+Explication : La boucle for exécute un bloc un nombre de fois connu à l'avance : un compteur part d'une valeur initiale, le bloc est exécuté tant que la condition d'arrêt est vraie, puis le compteur est incrémenté. C'est la boucle des parcours de tableaux et des comptages ; pour répéter jusqu'à un événement dont on ignore le nombre de tours, on utilise plutôt while. for (initialisation ; condition ; incrément) ; le compteur peut être déclaré dans le for depuis C99.
+Code :
+#include <stdio.h>
+
+int main(void) {
+    for (int i = 1; i <= 10; i++) {     /* initialisation ; condition ; incrément */
+        printf("%d ", i);
+    }
+    printf("\n");
+
+    for (int i = 10; i > 0; i -= 2) {   /* 10 8 6 4 2 */
+        printf("%d ", i);
+    }
+    printf("\n");
+    return 0;
+}

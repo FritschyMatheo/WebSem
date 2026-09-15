@@ -1,0 +1,22 @@
+Titre : Dictionnaire : associer des clés à des valeurs
+Langage : c++
+Question : Comment stocker des paires clé et valeur et retrouver une valeur à partir de sa clé ?
+Mots-clés : dictionnaire, dict, map, hashmap, table associative, table de hachage, clé, clés, valeur, clé valeur, associer, association, annuaire, rechercher par clé, unordered_map
+Explication : Un dictionnaire (ou table associative) associe à chaque clé une valeur, sans passer par des indices : on ajoute ou modifie avec dictionnaire[clé] = valeur, on relit avec dictionnaire[clé], on teste la présence d'une clé et on parcourt les paires. La recherche par clé est très rapide grâce au hachage. Exemple : un annuaire nom vers âge. std::map garde les clés triées, std::unordered_map utilise le hachage ; find() teste la présence sans créer la clé.
+Code :
+#include <iostream>
+#include <map>
+#include <string>
+
+int main() {
+    std::map<std::string, int> ages = {{"Alice", 30}, {"Bob", 25}};
+    ages["Chloé"] = 35;                          // ajout
+    ages["Bob"] = 26;                            // modification
+    std::cout << ages["Alice"] << std::endl;     // lecture : 30
+    std::cout << (ages.find("Zoé") != ages.end()) << std::endl;   // présence : 0 (faux)
+
+    for (const auto& [nom, age] : ages) {        // parcours des paires (clés triées)
+        std::cout << nom << " " << age << std::endl;
+    }
+    return 0;
+}

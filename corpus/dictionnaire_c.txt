@@ -1,0 +1,28 @@
+Titre : Dictionnaire : associer des clés à des valeurs
+Langage : c
+Question : Comment stocker des paires clé et valeur et retrouver une valeur à partir de sa clé ?
+Mots-clés : dictionnaire, dict, map, hashmap, table associative, table de hachage, clé, clés, valeur, clé valeur, associer, association, annuaire, rechercher par clé, unordered_map
+Explication : Un dictionnaire (ou table associative) associe à chaque clé une valeur, sans passer par des indices : on ajoute ou modifie avec dictionnaire[clé] = valeur, on relit avec dictionnaire[clé], on teste la présence d'une clé et on parcourt les paires. La recherche par clé est très rapide grâce au hachage. Exemple : un annuaire nom vers âge. Le C n'a pas de dictionnaire dans sa bibliothèque standard : on le simule avec un tableau de structures parcouru en séquence (ou une table de hachage à écrire soi-même).
+Code :
+#include <stdio.h>
+#include <string.h>
+
+/* Pas de dictionnaire en C standard : un tableau de paires parcouru en séquence */
+struct Paire { char cle[20]; int valeur; };
+
+int chercher(struct Paire table[], int n, const char *cle) {
+    for (int i = 0; i < n; i++) {
+        if (strcmp(table[i].cle, cle) == 0) {
+            return table[i].valeur;
+        }
+    }
+    return -1;   /* clé absente */
+}
+
+int main(void) {
+    struct Paire ages[] = {{"Alice", 30}, {"Bob", 25}, {"Chloé", 35}};
+    int n = 3;
+    printf("%d\n", chercher(ages, n, "Alice"));   /* 30 */
+    printf("%d\n", chercher(ages, n, "Zoé"));     /* -1 */
+    return 0;
+}

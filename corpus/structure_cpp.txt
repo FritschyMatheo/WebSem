@@ -1,0 +1,26 @@
+Titre : Regrouper des données dans une structure ou une classe
+Langage : c++
+Question : Comment créer un type avec plusieurs champs, par exemple une personne avec un nom et un âge ?
+Mots-clés : structure, struct, classe, class, objet, champ, champs, attribut, attributs, enregistrement, record, type personnalisé, constructeur, méthode, instance, objet, programmation orientée objet
+Explication : Une structure (ou une classe) regroupe sous un seul type plusieurs champs de types différents ; on crée ensuite des valeurs de ce type et on accède à chaque champ avec le point. Une classe ajoute des méthodes, c'est-à-dire des fonctions qui agissent sur les champs de l'objet. struct et class sont identiques à la visibilité par défaut près (public pour struct) ; le constructeur porte le nom de la classe.
+Code :
+#include <iostream>
+#include <string>
+
+struct Personne {                          // champs publics par défaut
+    std::string nom;
+    int age;
+
+    Personne(std::string n, int a) : nom(n), age(a) {}   // constructeur
+
+    void se_presenter() const {            // méthode
+        std::cout << "Je suis " << nom << ", " << age << " ans" << std::endl;
+    }
+};
+
+int main() {
+    Personne p("Alice", 30);               // création d'un objet
+    p.age += 1;                            // accès à un champ
+    p.se_presenter();                      // Je suis Alice, 31 ans
+    return 0;
+}

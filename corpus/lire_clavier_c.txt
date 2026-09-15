@@ -1,0 +1,22 @@
+Titre : Lire une valeur saisie au clavier
+Langage : c
+Question : Comment demander à l'utilisateur de saisir un nombre ou un texte ?
+Mots-clés : saisie, saisir, clavier, lire, entrée, input, scanf, scanner, cin, utilisateur, demander, taper, nombre, texte, console, stdin, interactif
+Explication : On affiche une invite, puis on lit ce que l'utilisateur tape sur l'entrée standard. La saisie arrive sous forme de texte : pour obtenir un nombre, il faut la convertir (ou utiliser une fonction de lecture typée), et prévoir le cas où la saisie n'est pas valide. scanf lit selon un format (%d, %lf) et attend l'adresse de la variable (&) ; pour une ligne de texte entière, fgets est plus sûr que scanf.
+Code :
+#include <stdio.h>
+
+int main(void) {
+    char nom[50];
+    int age;
+
+    printf("Votre nom ? ");
+    scanf("%49s", nom);              /* lit un mot (sans espace) */
+    printf("Votre âge ? ");
+    if (scanf("%d", &age) != 1) {    /* & : adresse de la variable ; 1 = une valeur lue */
+        printf("Ce n'est pas un nombre.\n");
+        return 1;
+    }
+    printf("Bonjour %s, vous avez %d ans.\n", nom, age);
+    return 0;
+}

@@ -1,0 +1,27 @@
+Titre : Gérer une erreur (exception ou code de retour)
+Langage : java
+Question : Comment empêcher le programme de planter quand une opération échoue, par exemple une division par zéro ?
+Mots-clés : erreur, erreurs, exception, exceptions, try, except, catch, finally, throw, raise, gérer, capturer, lever, planter, plantage, division par zéro, code de retour, errno, robuste
+Explication : Une opération peut échouer (division par zéro, texte qui n'est pas un nombre, fichier absent). Les langages à exceptions signalent l'échec en levant une exception que l'appelant capture dans un bloc try catch pour réagir sans arrêter le programme ; le C, lui, renvoie un code de retour ou une valeur spéciale que l'on doit tester après chaque appel. Les exceptions vérifiées (IOException) doivent être capturées ou déclarées avec throws ; ArithmeticException pour la division entière par zéro.
+Code :
+public class Erreurs {
+    static double diviser(int a, int b) {
+        if (b == 0) {
+            throw new IllegalArgumentException("division par zéro");   // lever
+        }
+        return (double) a / b;
+    }
+
+    public static void main(String[] args) {
+        try {
+            int n = Integer.parseInt("abc");        // NumberFormatException
+            System.out.println(diviser(10, n));
+        } catch (NumberFormatException e) {         // capturer (le cas le plus précis d'abord)
+            System.out.println("Ce n'est pas un nombre");
+        } catch (IllegalArgumentException e) {
+            System.out.println("Erreur : " + e.getMessage());
+        } finally {                                 // exécuté dans tous les cas
+            System.out.println("fin");
+        }
+    }
+}

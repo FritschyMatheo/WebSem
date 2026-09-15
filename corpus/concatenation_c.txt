@@ -1,0 +1,22 @@
+Titre : Concaténer et formater des chaînes de caractères
+Langage : c
+Question : Comment assembler du texte et des nombres dans une même chaîne ?
+Mots-clés : concaténer, concaténation, assembler, joindre, coller, chaîne, chaînes, texte, formater, format, formatage, f-string, printf, interpolation, entier vers chaîne, str, to_string, message, join
+Explication : Concaténer, c'est mettre bout à bout des chaînes ; pour y insérer un nombre, il faut soit le convertir en texte, soit utiliser une fonction de formatage qui décrit le résultat avec des emplacements (%d, {}) et permet aussi de fixer le nombre de décimales ou la largeur. Il n'y a pas d'opérateur + sur les chaînes : strcat concatène dans un tableau assez grand, snprintf formate dans un tampon.
+Code :
+#include <stdio.h>
+#include <string.h>
+
+int main(void) {
+    char message[100] = "Bonjour ";
+    strcat(message, "Alice");                  /* concaténation dans le tableau */
+    strcat(message, ", ");
+
+    char age[20];
+    snprintf(age, sizeof(age), "%d ans", 30);  /* nombre vers texte formaté */
+    strcat(message, age);
+    printf("%s\n", message);
+
+    printf("prix %.2f €\n", 3.14159);          /* formatage direct, 2 décimales */
+    return 0;
+}

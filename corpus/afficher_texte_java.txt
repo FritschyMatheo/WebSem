@@ -1,0 +1,12 @@
+Titre : Afficher du texte à l'écran (Hello, world)
+Langage : java
+Question : Comment afficher un message à l'écran ?
+Mots-clés : afficher, affichage, écran, message, texte, imprimer, print, printf, println, cout, hello, world, bonjour, sortie, console, premier programme, main, point d'entrée
+Explication : Tout programme commence par un point d'entrée ; on y appelle la fonction d'affichage de la bibliothèque standard avec le texte à écrire, suivi d'un retour à la ligne. C'est le premier programme à écrire dans un nouveau langage : il vérifie que l'on sait compiler et exécuter. Le code vit dans une classe ; main est la méthode de départ. Compiler avec javac Hello.java puis lancer java Hello.
+Code :
+public class Hello {
+    public static void main(String[] args) {
+        System.out.println("Bonjour, monde !");
+        System.out.printf("Un entier : %d, un réel : %.2f%n", 42, 3.14159);
+    }
+}

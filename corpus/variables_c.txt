@@ -1,0 +1,21 @@
+Titre : Déclarer des variables et les types de base
+Langage : c
+Question : Comment déclarer une variable et quels sont les types de base ?
+Mots-clés : variable, variables, déclarer, déclaration, type, types, entier, int, réel, float, double, chaîne, string, booléen, bool, boolean, caractère, char, affectation, affecter, valeur, constante
+Explication : Une variable est un nom associé à une valeur en mémoire. On la déclare (avec son type dans les langages typés statiquement), on lui affecte une valeur avec =, et on peut la modifier ensuite. Les types de base sont l'entier, le réel, le booléen, le caractère et la chaîne de caractères. Le type est obligatoire et fixé à la déclaration ; une chaîne est un tableau de char terminé par \0 ; le booléen vient de <stdbool.h>. const rend la variable non modifiable.
+Code :
+#include <stdio.h>
+#include <stdbool.h>
+
+int main(void) {
+    int age = 20;                /* entier */
+    double taille = 1.75;        /* réel */
+    char initiale = 'A';         /* caractère */
+    char nom[] = "Alice";        /* chaîne = tableau de caractères */
+    bool majeur = true;          /* booléen (stdbool.h) */
+    const double PI = 3.14159;   /* constante */
+
+    age = age + 1;               /* une variable peut changer de valeur */
+    printf("%s %d %.2f %c %d %.2f\n", nom, age, taille, initiale, majeur, PI);
+    return 0;
+}

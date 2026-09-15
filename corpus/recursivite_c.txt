@@ -1,0 +1,29 @@
+Titre : Écrire une fonction récursive
+Langage : c
+Question : Comment écrire une fonction qui s'appelle elle-même ?
+Mots-clés : récursivité, récursif, récursive, récursion, recursion, s'appelle elle-même, cas de base, cas d'arrêt, appel récursif, pile, compte à rebours, somme des entiers
+Explication : Une fonction récursive résout un problème en s'appelant elle-même sur un problème plus petit. Elle a toujours un cas de base (la condition d'arrêt, où l'on répond sans nouvel appel) et un cas récursif qui se rapproche du cas de base ; sans cas de base, les appels s'empilent jusqu'au débordement de pile. Exemple : compte à rebours et somme des entiers de 1 à n. Chaque appel occupe de la place sur la pile ; une boucle est souvent préférable pour de grandes valeurs de n.
+Code :
+#include <stdio.h>
+
+void compte_a_rebours(int n) {
+    if (n == 0) {                 /* cas de base : on s'arrête */
+        printf("Partez !\n");
+        return;
+    }
+    printf("%d\n", n);
+    compte_a_rebours(n - 1);      /* cas récursif : problème plus petit */
+}
+
+int somme_jusqua(int n) {
+    if (n == 0) {
+        return 0;                 /* cas de base */
+    }
+    return n + somme_jusqua(n - 1);
+}
+
+int main(void) {
+    compte_a_rebours(3);          /* 3 2 1 Partez ! */
+    printf("%d\n", somme_jusqua(10));   /* 55 */
+    return 0;
+}

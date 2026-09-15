@@ -1,0 +1,22 @@
+Titre : Boucle while : répéter tant qu'une condition est vraie
+Langage : java
+Question : Comment répéter des instructions tant qu'une condition reste vraie ?
+Mots-clés : boucle, boucles, while, tant que, tant, répéter, condition, jusqu'à, do while, itération, boucle infinie, arrêt, compteur, sentinelle
+Explication : La boucle while teste sa condition avant chaque tour : tant qu'elle est vraie, le bloc est exécuté. On l'utilise quand le nombre de répétitions n'est pas connu d'avance (attendre une saisie correcte, diviser jusqu'à zéro). Il faut que quelque chose dans le bloc finisse par rendre la condition fausse, sinon la boucle est infinie. La variante do while exécute le bloc au moins une fois avant de tester. Comme en C ; la condition doit être un boolean.
+Code :
+public class BoucleWhile {
+    public static void main(String[] args) {
+        int n = 20;
+        while (n > 0) {            // tant que la condition est vraie
+            System.out.print(n + " ");
+            n = n / 2;             // 20 10 5 2 1
+        }
+        System.out.println();
+
+        int essais = 0;
+        do {                       // exécuté au moins une fois, test après
+            essais++;
+        } while (essais < 3);
+        System.out.println(essais + " essais");
+    }
+}

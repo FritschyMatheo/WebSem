@@ -1769,6 +1769,1312 @@ int main() {
 }''',
         },
     },
+    # ================================================================== bases du langage
+    # ------------------------------------------------------------------ 26
+    {
+        "id": "afficher_texte",
+        "titre": "Afficher du texte à l'écran (Hello, world)",
+        "question": "Comment afficher un message à l'écran ?",
+        "mots_cles": "afficher, affichage, écran, message, texte, imprimer, print, printf, println, cout, hello, world, bonjour, sortie, console, premier programme, main, point d'entrée",
+        "explication": "Tout programme commence par un point d'entrée ; on y appelle la fonction d'affichage de la bibliothèque standard avec le texte à écrire, suivi d'un retour à la ligne. C'est le premier programme à écrire dans un nouveau langage : il vérifie que l'on sait compiler et exécuter.",
+        "notes": {
+            "python": "Pas de point d'entrée obligatoire : le fichier est exécuté de haut en bas ; print() ajoute lui-même le retour à la ligne.",
+            "c": "Le point d'entrée est la fonction main ; printf vient de <stdio.h> et \\n fait le retour à la ligne. Compiler avec gcc hello.c -o hello.",
+            "java": "Le code vit dans une classe ; main est la méthode de départ. Compiler avec javac Hello.java puis lancer java Hello.",
+            "c++": "std::cout et std::endl viennent de <iostream> ; compiler avec g++ hello.cpp -o hello.",
+        },
+        "code": {
+            "python": r'''print("Bonjour, monde !")
+print("Deux", "valeurs", 42)          # séparées par un espace
+print("Sans retour à la ligne", end="")''',
+            "c": r'''#include <stdio.h>
+
+int main(void) {
+    printf("Bonjour, monde !\n");
+    printf("Un entier : %d, un réel : %.2f\n", 42, 3.14159);
+    return 0;   /* 0 = tout s'est bien passé */
+}''',
+            "java": r'''public class Hello {
+    public static void main(String[] args) {
+        System.out.println("Bonjour, monde !");
+        System.out.printf("Un entier : %d, un réel : %.2f%n", 42, 3.14159);
+    }
+}''',
+            "c++": r'''#include <iostream>
+
+int main() {
+    std::cout << "Bonjour, monde !" << std::endl;
+    std::cout << "Un entier : " << 42 << ", un réel : " << 3.14 << "\n";
+    return 0;
+}''',
+        },
+    },
+    # ------------------------------------------------------------------ 27
+    {
+        "id": "variables",
+        "titre": "Déclarer des variables et les types de base",
+        "question": "Comment déclarer une variable et quels sont les types de base ?",
+        "mots_cles": "variable, variables, déclarer, déclaration, type, types, entier, int, réel, float, double, chaîne, string, booléen, bool, boolean, caractère, char, affectation, affecter, valeur, constante",
+        "explication": "Une variable est un nom associé à une valeur en mémoire. On la déclare (avec son type dans les langages typés statiquement), on lui affecte une valeur avec =, et on peut la modifier ensuite. Les types de base sont l'entier, le réel, le booléen, le caractère et la chaîne de caractères.",
+        "notes": {
+            "python": "Le type est déduit de la valeur (typage dynamique) ; type(x) l'affiche. Une constante n'est qu'une convention : NOM_EN_MAJUSCULES.",
+            "c": "Le type est obligatoire et fixé à la déclaration ; une chaîne est un tableau de char terminé par \\0 ; le booléen vient de <stdbool.h>. const rend la variable non modifiable.",
+            "java": "Le type est obligatoire (ou var depuis Java 10, déduit de la valeur) ; String est une classe, boolean un type primitif ; final déclare une constante.",
+            "c++": "auto déduit le type depuis la valeur ; std::string vient de <string> ; const ou constexpr pour une constante.",
+        },
+        "code": {
+            "python": r'''age = 20                 # entier (int)
+taille = 1.75            # réel (float)
+nom = "Alice"            # chaîne (str)
+majeur = True            # booléen (bool)
+PI = 3.14159             # constante : par convention, en majuscules
+
+age = age + 1            # une variable peut changer de valeur
+print(nom, age, taille, majeur)
+print(type(age), type(nom))   # <class 'int'> <class 'str'>''',
+            "c": r'''#include <stdio.h>
+#include <stdbool.h>
+
+int main(void) {
+    int age = 20;                /* entier */
+    double taille = 1.75;        /* réel */
+    char initiale = 'A';         /* caractère */
+    char nom[] = "Alice";        /* chaîne = tableau de caractères */
+    bool majeur = true;          /* booléen (stdbool.h) */
+    const double PI = 3.14159;   /* constante */
+
+    age = age + 1;               /* une variable peut changer de valeur */
+    printf("%s %d %.2f %c %d %.2f\n", nom, age, taille, initiale, majeur, PI);
+    return 0;
+}''',
+            "java": r'''public class Variables {
+    public static void main(String[] args) {
+        int age = 20;                // entier
+        double taille = 1.75;        // réel
+        char initiale = 'A';         // caractère
+        String nom = "Alice";        // chaîne (objet)
+        boolean majeur = true;       // booléen
+        final double PI = 3.14159;   // constante
+        var ville = "Paris";         // type déduit (String)
+
+        age = age + 1;               // une variable peut changer de valeur
+        System.out.println(nom + " " + age + " " + taille + " " + initiale + " " + majeur + " " + ville + " " + PI);
+    }
+}''',
+            "c++": r'''#include <iostream>
+#include <string>
+
+int main() {
+    int age = 20;                // entier
+    double taille = 1.75;        // réel
+    char initiale = 'A';         // caractère
+    std::string nom = "Alice";   // chaîne
+    bool majeur = true;          // booléen
+    const double PI = 3.14159;   // constante
+    auto ville = std::string("Paris");   // type déduit
+
+    age = age + 1;               // une variable peut changer de valeur
+    std::cout << nom << " " << age << " " << taille << " " << initiale << " "
+              << std::boolalpha << majeur << " " << ville << " " << PI << std::endl;
+    return 0;
+}''',
+        },
+    },
+    # ------------------------------------------------------------------ 28
+    {
+        "id": "lire_clavier",
+        "titre": "Lire une valeur saisie au clavier",
+        "question": "Comment demander à l'utilisateur de saisir un nombre ou un texte ?",
+        "mots_cles": "saisie, saisir, clavier, lire, entrée, input, scanf, scanner, cin, utilisateur, demander, taper, nombre, texte, console, stdin, interactif",
+        "explication": "On affiche une invite, puis on lit ce que l'utilisateur tape sur l'entrée standard. La saisie arrive sous forme de texte : pour obtenir un nombre, il faut la convertir (ou utiliser une fonction de lecture typée), et prévoir le cas où la saisie n'est pas valide.",
+        "notes": {
+            "python": "input() renvoie toujours une chaîne ; int() ou float() la convertissent, et lèvent ValueError si le texte n'est pas un nombre.",
+            "c": "scanf lit selon un format (%d, %lf) et attend l'adresse de la variable (&) ; pour une ligne de texte entière, fgets est plus sûr que scanf.",
+            "java": "Scanner sur System.in offre nextInt(), nextDouble(), nextLine() ; attention à nextLine() juste après nextInt() (le retour à la ligne reste dans le tampon).",
+            "c++": "std::cin >> lit un mot ou un nombre ; std::getline(std::cin, s) lit une ligne entière.",
+        },
+        "code": {
+            "python": r'''nom = input("Votre nom ? ")
+age = int(input("Votre âge ? "))        # input() renvoie une chaîne : on convertit
+print(f"Bonjour {nom}, vous avez {age} ans.")
+
+try:
+    taille = float(input("Votre taille en m ? "))
+except ValueError:
+    print("Ce n'est pas un nombre.")''',
+            "c": r'''#include <stdio.h>
+
+int main(void) {
+    char nom[50];
+    int age;
+
+    printf("Votre nom ? ");
+    scanf("%49s", nom);              /* lit un mot (sans espace) */
+    printf("Votre âge ? ");
+    if (scanf("%d", &age) != 1) {    /* & : adresse de la variable ; 1 = une valeur lue */
+        printf("Ce n'est pas un nombre.\n");
+        return 1;
+    }
+    printf("Bonjour %s, vous avez %d ans.\n", nom, age);
+    return 0;
+}''',
+            "java": r'''import java.util.Scanner;
+
+public class Saisie {
+    public static void main(String[] args) {
+        Scanner clavier = new Scanner(System.in);
+        System.out.print("Votre nom ? ");
+        String nom = clavier.nextLine();
+        System.out.print("Votre âge ? ");
+        int age = clavier.nextInt();
+        System.out.println("Bonjour " + nom + ", vous avez " + age + " ans.");
+        clavier.close();
+    }
+}''',
+            "c++": r'''#include <iostream>
+#include <string>
+
+int main() {
+    std::string nom;
+    int age;
+
+    std::cout << "Votre nom ? ";
+    std::getline(std::cin, nom);        // une ligne entière
+    std::cout << "Votre âge ? ";
+    if (!(std::cin >> age)) {           // échec si ce n'est pas un nombre
+        std::cout << "Ce n'est pas un nombre." << std::endl;
+        return 1;
+    }
+    std::cout << "Bonjour " << nom << ", vous avez " << age << " ans." << std::endl;
+    return 0;
+}''',
+        },
+    },
+    # ------------------------------------------------------------------ 29
+    {
+        "id": "condition",
+        "titre": "Tester une condition avec if, else if et else",
+        "question": "Comment exécuter du code seulement si une condition est vraie ?",
+        "mots_cles": "condition, conditions, if, else, elif, sinon, si, alors, test, tester, comparer, comparaison, booléen, vrai, faux, opérateurs logiques, and, or, not, branchement, signe d'un nombre",
+        "explication": "L'instruction if évalue une condition (une expression booléenne construite avec les comparaisons ==, !=, <, >, <=, >= et les opérateurs logiques et, ou, non) ; si elle est vraie, le bloc qui suit est exécuté, sinon on passe au else if suivant, ou au else final. Exemple : dire si un nombre est négatif, nul ou positif.",
+        "notes": {
+            "python": "Les blocs sont délimités par l'indentation ; elif abrège else if ; les opérateurs logiques s'écrivent and, or, not.",
+            "c": "La condition est entre parenthèses, le bloc entre accolades ; toute valeur non nulle est vraie ; les opérateurs logiques sont &&, || et !.",
+            "java": "La condition doit être un boolean (pas un int) ; opérateurs logiques &&, || et !.",
+            "c++": "Comme en C ; le type bool existe nativement et les mots and, or, not sont acceptés à la place de &&, ||, !.",
+        },
+        "code": {
+            "python": r'''n = int(input("Un nombre ? "))
+
+if n < 0:
+    print("négatif")
+elif n == 0:
+    print("nul")
+else:
+    print("positif")
+
+if n % 2 == 0 and n > 10:       # opérateurs logiques : and, or, not
+    print("pair et plus grand que 10")''',
+            "c": r'''#include <stdio.h>
+
+int main(void) {
+    int n = 7;
+
+    if (n < 0) {
+        printf("négatif\n");
+    } else if (n == 0) {
+        printf("nul\n");
+    } else {
+        printf("positif\n");
+    }
+
+    if (n % 2 == 0 && n > 10) {   /* opérateurs logiques : &&, ||, ! */
+        printf("pair et plus grand que 10\n");
+    }
+    return 0;
+}''',
+            "java": r'''public class Condition {
+    public static void main(String[] args) {
+        int n = 7;
+
+        if (n < 0) {
+            System.out.println("négatif");
+        } else if (n == 0) {
+            System.out.println("nul");
+        } else {
+            System.out.println("positif");
+        }
+
+        if (n % 2 == 0 && n > 10) {   // opérateurs logiques : &&, ||, !
+            System.out.println("pair et plus grand que 10");
+        }
+    }
+}''',
+            "c++": r'''#include <iostream>
+
+int main() {
+    int n = 7;
+
+    if (n < 0) {
+        std::cout << "négatif" << std::endl;
+    } else if (n == 0) {
+        std::cout << "nul" << std::endl;
+    } else {
+        std::cout << "positif" << std::endl;
+    }
+
+    if (n % 2 == 0 && n > 10) {   // opérateurs logiques : &&, ||, !
+        std::cout << "pair et plus grand que 10" << std::endl;
+    }
+    return 0;
+}''',
+        },
+    },
+    # ------------------------------------------------------------------ 30
+    {
+        "id": "boucle_for",
+        "titre": "Boucle for : répéter un nombre de fois connu",
+        "question": "Comment répéter une instruction un nombre de fois donné, par exemple compter de 1 à 10 ?",
+        "mots_cles": "boucle, boucles, for, pour, répéter, répétition, itération, itérer, compteur, compter, indice, range, de 1 à 10, parcourir, nombre de fois, incrémenter",
+        "explication": "La boucle for exécute un bloc un nombre de fois connu à l'avance : un compteur part d'une valeur initiale, le bloc est exécuté tant que la condition d'arrêt est vraie, puis le compteur est incrémenté. C'est la boucle des parcours de tableaux et des comptages ; pour répéter jusqu'à un événement dont on ignore le nombre de tours, on utilise plutôt while.",
+        "notes": {
+            "python": "for parcourt une séquence : range(1, 11) produit 1 à 10 (la borne haute est exclue) ; range(10, 0, -2) descend de 2 en 2 ; enumerate() donne l'indice et la valeur.",
+            "c": "for (initialisation ; condition ; incrément) ; le compteur peut être déclaré dans le for depuis C99.",
+            "java": "Même syntaxe qu'en C ; la boucle for-each (for (int x : tableau)) parcourt une collection sans indice.",
+            "c++": "Même syntaxe qu'en C ; la boucle for à intervalle (for (int x : v)) parcourt un conteneur.",
+        },
+        "code": {
+            "python": r'''for i in range(1, 11):          # 1, 2, ..., 10 (11 exclu)
+    print(i, end=" ")
+print()
+
+for i in range(10, 0, -2):      # 10 8 6 4 2 : pas de -2
+    print(i, end=" ")
+print()
+
+for indice, lettre in enumerate("abc"):   # parcourir avec l'indice
+    print(indice, lettre)''',
+            "c": r'''#include <stdio.h>
+
+int main(void) {
+    for (int i = 1; i <= 10; i++) {     /* initialisation ; condition ; incrément */
+        printf("%d ", i);
+    }
+    printf("\n");
+
+    for (int i = 10; i > 0; i -= 2) {   /* 10 8 6 4 2 */
+        printf("%d ", i);
+    }
+    printf("\n");
+    return 0;
+}''',
+            "java": r'''public class BoucleFor {
+    public static void main(String[] args) {
+        for (int i = 1; i <= 10; i++) {     // initialisation ; condition ; incrément
+            System.out.print(i + " ");
+        }
+        System.out.println();
+
+        int[] tableau = {3, 1, 4};
+        for (int x : tableau) {             // for-each : chaque élément, sans indice
+            System.out.print(x + " ");
+        }
+        System.out.println();
+    }
+}''',
+            "c++": r'''#include <iostream>
+#include <vector>
+
+int main() {
+    for (int i = 1; i <= 10; i++) {     // initialisation ; condition ; incrément
+        std::cout << i << " ";
+    }
+    std::cout << std::endl;
+
+    std::vector<int> v = {3, 1, 4};
+    for (int x : v) {                   // boucle à intervalle : chaque élément
+        std::cout << x << " ";
+    }
+    std::cout << std::endl;
+    return 0;
+}''',
+        },
+    },
+    # ------------------------------------------------------------------ 31
+    {
+        "id": "boucle_while",
+        "titre": "Boucle while : répéter tant qu'une condition est vraie",
+        "question": "Comment répéter des instructions tant qu'une condition reste vraie ?",
+        "mots_cles": "boucle, boucles, while, tant que, tant, répéter, condition, jusqu'à, do while, itération, boucle infinie, arrêt, compteur, sentinelle",
+        "explication": "La boucle while teste sa condition avant chaque tour : tant qu'elle est vraie, le bloc est exécuté. On l'utilise quand le nombre de répétitions n'est pas connu d'avance (attendre une saisie correcte, diviser jusqu'à zéro). Il faut que quelque chose dans le bloc finisse par rendre la condition fausse, sinon la boucle est infinie. La variante do while exécute le bloc au moins une fois avant de tester.",
+        "notes": {
+            "python": "Pas de do while en Python : on écrit while True: avec un break pour sortir.",
+            "c": "do { ... } while (condition); teste après le bloc, donc l'exécute au moins une fois.",
+            "java": "Comme en C ; la condition doit être un boolean.",
+            "c++": "Comme en C.",
+        },
+        "code": {
+            "python": r'''n = 20
+while n > 0:               # tant que la condition est vraie
+    print(n, end=" ")
+    n = n // 2             # 20 10 5 2 1
+print()
+
+# équivalent de do while : au moins un tour, puis test
+while True:
+    reponse = input("Continuer ? (o/n) ")
+    if reponse == "n":
+        break''',
+            "c": r'''#include <stdio.h>
+
+int main(void) {
+    int n = 20;
+    while (n > 0) {            /* tant que la condition est vraie */
+        printf("%d ", n);
+        n = n / 2;             /* 20 10 5 2 1 */
+    }
+    printf("\n");
+
+    int essais = 0;
+    do {                       /* exécuté au moins une fois, test après */
+        essais++;
+    } while (essais < 3);
+    printf("%d essais\n", essais);
+    return 0;
+}''',
+            "java": r'''public class BoucleWhile {
+    public static void main(String[] args) {
+        int n = 20;
+        while (n > 0) {            // tant que la condition est vraie
+            System.out.print(n + " ");
+            n = n / 2;             // 20 10 5 2 1
+        }
+        System.out.println();
+
+        int essais = 0;
+        do {                       // exécuté au moins une fois, test après
+            essais++;
+        } while (essais < 3);
+        System.out.println(essais + " essais");
+    }
+}''',
+            "c++": r'''#include <iostream>
+
+int main() {
+    int n = 20;
+    while (n > 0) {            // tant que la condition est vraie
+        std::cout << n << " ";
+        n = n / 2;             // 20 10 5 2 1
+    }
+    std::cout << std::endl;
+
+    int essais = 0;
+    do {                       // exécuté au moins une fois, test après
+        essais++;
+    } while (essais < 3);
+    std::cout << essais << " essais" << std::endl;
+    return 0;
+}''',
+        },
+    },
+    # ------------------------------------------------------------------ 32
+    {
+        "id": "boucle_imbriquee",
+        "titre": "Boucles imbriquées (table de multiplication)",
+        "question": "Comment afficher une table de multiplication avec deux boucles imbriquées ?",
+        "mots_cles": "boucles imbriquées, imbriquer, imbriquée, imbriquées, double boucle, table de multiplication, grille, matrice, lignes, colonnes, deux dimensions",
+        "explication": "Une boucle placée dans une autre : pour chaque tour de la boucle externe (une ligne), la boucle interne parcourt toutes les colonnes. Le nombre total de tours est le produit des deux ; c'est le schéma pour parcourir une grille, une matrice ou comparer chaque paire d'éléments.",
+        "notes": {
+            "python": "print(..., end='') évite le retour à la ligne entre les colonnes ; le print() vide termine la ligne.",
+            "c": "%4d réserve 4 caractères pour aligner les colonnes.",
+            "java": "printf avec %4d aligne les colonnes.",
+            "c++": "std::setw(4) de <iomanip> aligne les colonnes.",
+        },
+        "code": {
+            "python": r'''for ligne in range(1, 6):            # boucle externe : les lignes
+    for colonne in range(1, 6):      # boucle interne : les colonnes
+        print(f"{ligne * colonne:4d}", end="")
+    print()                          # fin de la ligne''',
+            "c": r'''#include <stdio.h>
+
+int main(void) {
+    for (int ligne = 1; ligne <= 5; ligne++) {           /* boucle externe */
+        for (int colonne = 1; colonne <= 5; colonne++) { /* boucle interne */
+            printf("%4d", ligne * colonne);
+        }
+        printf("\n");                                    /* fin de la ligne */
+    }
+    return 0;
+}''',
+            "java": r'''public class Table {
+    public static void main(String[] args) {
+        for (int ligne = 1; ligne <= 5; ligne++) {           // boucle externe
+            for (int colonne = 1; colonne <= 5; colonne++) { // boucle interne
+                System.out.printf("%4d", ligne * colonne);
+            }
+            System.out.println();                            // fin de la ligne
+        }
+    }
+}''',
+            "c++": r'''#include <iostream>
+#include <iomanip>
+
+int main() {
+    for (int ligne = 1; ligne <= 5; ligne++) {           // boucle externe
+        for (int colonne = 1; colonne <= 5; colonne++) { // boucle interne
+            std::cout << std::setw(4) << ligne * colonne;
+        }
+        std::cout << std::endl;                          // fin de la ligne
+    }
+    return 0;
+}''',
+        },
+    },
+    # ------------------------------------------------------------------ 33
+    {
+        "id": "break_continue",
+        "titre": "Sortir d'une boucle ou sauter un tour (break, continue)",
+        "question": "Comment arrêter une boucle avant la fin ou passer directement au tour suivant ?",
+        "mots_cles": "break, continue, sortir, quitter, arrêter, interrompre, sauter, passer, tour suivant, boucle, itération, condition d'arrêt",
+        "explication": "break interrompt immédiatement la boucle en cours ; continue abandonne le tour courant et passe directement au suivant. On s'en sert pour arrêter une recherche dès qu'on a trouvé, ou pour ignorer certaines valeurs sans imbriquer de if.",
+        "notes": {
+            "python": "Une boucle for ou while peut avoir un else, exécuté seulement si aucun break n'a eu lieu.",
+            "c": "break ne sort que de la boucle la plus interne ; pour sortir de plusieurs niveaux, on utilise un drapeau (ou goto).",
+            "java": "Une étiquette (exterieur:) suivie de break exterieur; permet de sortir de plusieurs boucles imbriquées.",
+            "c++": "Comme en C ; break sert aussi à terminer un cas de switch.",
+        },
+        "code": {
+            "python": r'''for n in range(1, 11):
+    if n % 2 == 0:
+        continue          # nombre pair : on passe au suivant
+    if n > 7:
+        break             # on arrête tout dès que n dépasse 7
+    print(n, end=" ")     # 1 3 5 7
+print()''',
+            "c": r'''#include <stdio.h>
+
+int main(void) {
+    for (int n = 1; n <= 10; n++) {
+        if (n % 2 == 0) {
+            continue;     /* nombre pair : on passe au suivant */
+        }
+        if (n > 7) {
+            break;        /* on arrête tout dès que n dépasse 7 */
+        }
+        printf("%d ", n); /* 1 3 5 7 */
+    }
+    printf("\n");
+    return 0;
+}''',
+            "java": r'''public class BreakContinue {
+    public static void main(String[] args) {
+        for (int n = 1; n <= 10; n++) {
+            if (n % 2 == 0) {
+                continue;     // nombre pair : on passe au suivant
+            }
+            if (n > 7) {
+                break;        // on arrête tout dès que n dépasse 7
+            }
+            System.out.print(n + " ");   // 1 3 5 7
+        }
+        System.out.println();
+    }
+}''',
+            "c++": r'''#include <iostream>
+
+int main() {
+    for (int n = 1; n <= 10; n++) {
+        if (n % 2 == 0) {
+            continue;     // nombre pair : on passe au suivant
+        }
+        if (n > 7) {
+            break;        // on arrête tout dès que n dépasse 7
+        }
+        std::cout << n << " ";   // 1 3 5 7
+    }
+    std::cout << std::endl;
+    return 0;
+}''',
+        },
+    },
+    # ------------------------------------------------------------------ 34
+    {
+        "id": "fonction",
+        "titre": "Définir et appeler une fonction",
+        "question": "Comment écrire une fonction avec des paramètres et une valeur de retour ?",
+        "mots_cles": "fonction, fonctions, définir, déclarer, appeler, appel, paramètre, paramètres, argument, arguments, valeur de retour, return, retourner, renvoyer, méthode, procédure, void, réutiliser, découper, sous-programme",
+        "explication": "Une fonction regroupe des instructions sous un nom pour les réutiliser : on la définit une fois avec ses paramètres (les valeurs qu'elle reçoit) et son résultat (renvoyé par return), puis on l'appelle autant de fois qu'on veut. Une fonction sans résultat sert seulement à son effet (afficher, modifier). Exemple : aire d'un rectangle et message de bienvenue.",
+        "notes": {
+            "python": "def définit la fonction ; un paramètre peut avoir une valeur par défaut ; sans return, la fonction renvoie None.",
+            "c": "Le type de retour et celui de chaque paramètre sont obligatoires ; void signifie « ne renvoie rien » ; une fonction doit être déclarée avant son premier appel (prototype ou définition plus haut).",
+            "java": "Une fonction est une méthode d'une classe ; static permet de l'appeler sans créer d'objet.",
+            "c++": "Comme en C, avec en plus les valeurs par défaut des paramètres et la surcharge (plusieurs fonctions du même nom).",
+        },
+        "code": {
+            "python": r'''def aire_rectangle(largeur, hauteur):     # deux paramètres
+    return largeur * hauteur              # valeur de retour
+
+def saluer(nom="inconnu"):                # valeur par défaut, pas de retour
+    print("Bonjour", nom)
+
+print(aire_rectangle(3, 4))   # appel : 12
+saluer("Alice")
+saluer()                      # Bonjour inconnu''',
+            "c": r'''#include <stdio.h>
+
+int aire_rectangle(int largeur, int hauteur) {   /* type de retour, paramètres typés */
+    return largeur * hauteur;
+}
+
+void saluer(const char *nom) {                   /* void : ne renvoie rien */
+    printf("Bonjour %s\n", nom);
+}
+
+int main(void) {
+    printf("%d\n", aire_rectangle(3, 4));        /* appel : 12 */
+    saluer("Alice");
+    return 0;
+}''',
+            "java": r'''public class Fonctions {
+    static int aireRectangle(int largeur, int hauteur) {   // méthode statique avec retour
+        return largeur * hauteur;
+    }
+
+    static void saluer(String nom) {                       // void : ne renvoie rien
+        System.out.println("Bonjour " + nom);
+    }
+
+    public static void main(String[] args) {
+        System.out.println(aireRectangle(3, 4));           // appel : 12
+        saluer("Alice");
+    }
+}''',
+            "c++": r'''#include <iostream>
+#include <string>
+
+int aire_rectangle(int largeur, int hauteur) {      // type de retour, paramètres typés
+    return largeur * hauteur;
+}
+
+void saluer(const std::string& nom = "inconnu") {   // valeur par défaut, pas de retour
+    std::cout << "Bonjour " << nom << std::endl;
+}
+
+int main() {
+    std::cout << aire_rectangle(3, 4) << std::endl;  // appel : 12
+    saluer("Alice");
+    saluer();                                        // Bonjour inconnu
+    return 0;
+}''',
+        },
+    },
+    # ------------------------------------------------------------------ 35
+    {
+        "id": "recursivite",
+        "titre": "Écrire une fonction récursive",
+        "question": "Comment écrire une fonction qui s'appelle elle-même ?",
+        "mots_cles": "récursivité, récursif, récursive, récursion, recursion, s'appelle elle-même, cas de base, cas d'arrêt, appel récursif, pile, compte à rebours, somme des entiers",
+        "explication": "Une fonction récursive résout un problème en s'appelant elle-même sur un problème plus petit. Elle a toujours un cas de base (la condition d'arrêt, où l'on répond sans nouvel appel) et un cas récursif qui se rapproche du cas de base ; sans cas de base, les appels s'empilent jusqu'au débordement de pile. Exemple : compte à rebours et somme des entiers de 1 à n.",
+        "notes": {
+            "python": "La profondeur de récursion est limitée (environ 1000 appels par défaut ; sys.setrecursionlimit la change).",
+            "c": "Chaque appel occupe de la place sur la pile ; une boucle est souvent préférable pour de grandes valeurs de n.",
+            "java": "Une récursion trop profonde lève StackOverflowError.",
+            "c++": "Comme en C ; le compilateur peut parfois transformer une récursion terminale en boucle.",
+        },
+        "code": {
+            "python": r'''def compte_a_rebours(n):
+    if n == 0:                    # cas de base : on s'arrête
+        print("Partez !")
+        return
+    print(n)
+    compte_a_rebours(n - 1)       # cas récursif : problème plus petit
+
+def somme_jusqua(n):
+    if n == 0:
+        return 0                  # cas de base
+    return n + somme_jusqua(n - 1)
+
+compte_a_rebours(3)               # 3 2 1 Partez !
+print(somme_jusqua(10))           # 55''',
+            "c": r'''#include <stdio.h>
+
+void compte_a_rebours(int n) {
+    if (n == 0) {                 /* cas de base : on s'arrête */
+        printf("Partez !\n");
+        return;
+    }
+    printf("%d\n", n);
+    compte_a_rebours(n - 1);      /* cas récursif : problème plus petit */
+}
+
+int somme_jusqua(int n) {
+    if (n == 0) {
+        return 0;                 /* cas de base */
+    }
+    return n + somme_jusqua(n - 1);
+}
+
+int main(void) {
+    compte_a_rebours(3);          /* 3 2 1 Partez ! */
+    printf("%d\n", somme_jusqua(10));   /* 55 */
+    return 0;
+}''',
+            "java": r'''public class Recursivite {
+    static void compteARebours(int n) {
+        if (n == 0) {                 // cas de base : on s'arrête
+            System.out.println("Partez !");
+            return;
+        }
+        System.out.println(n);
+        compteARebours(n - 1);        // cas récursif : problème plus petit
+    }
+
+    static int sommeJusqua(int n) {
+        if (n == 0) {
+            return 0;                 // cas de base
+        }
+        return n + sommeJusqua(n - 1);
+    }
+
+    public static void main(String[] args) {
+        compteARebours(3);            // 3 2 1 Partez !
+        System.out.println(sommeJusqua(10));   // 55
+    }
+}''',
+            "c++": r'''#include <iostream>
+
+void compte_a_rebours(int n) {
+    if (n == 0) {                 // cas de base : on s'arrête
+        std::cout << "Partez !" << std::endl;
+        return;
+    }
+    std::cout << n << std::endl;
+    compte_a_rebours(n - 1);      // cas récursif : problème plus petit
+}
+
+int somme_jusqua(int n) {
+    if (n == 0) {
+        return 0;                 // cas de base
+    }
+    return n + somme_jusqua(n - 1);
+}
+
+int main() {
+    compte_a_rebours(3);          // 3 2 1 Partez !
+    std::cout << somme_jusqua(10) << std::endl;   // 55
+    return 0;
+}''',
+        },
+    },
+    # ------------------------------------------------------------------ 36
+    {
+        "id": "tableau",
+        "titre": "Créer et parcourir un tableau (liste)",
+        "question": "Comment créer un tableau, accéder à un élément par son indice et connaître sa taille ?",
+        "mots_cles": "tableau, tableaux, liste, array, vector, arraylist, créer, déclarer, indice, index, élément, accès, taille, longueur, length, len, size, ajouter, append, parcourir, case, collection",
+        "explication": "Un tableau range plusieurs valeurs du même type sous un seul nom ; chaque valeur a un indice qui commence à 0, et le dernier indice vaut taille moins 1. On lit ou modifie une case avec tableau[i], on obtient la taille avec la fonction dédiée, et on parcourt toutes les cases avec une boucle. Accéder hors des bornes est une erreur.",
+        "notes": {
+            "python": "La liste est dynamique : append() ajoute à la fin, len() donne la taille, les indices négatifs comptent depuis la fin (liste[-1]).",
+            "c": "La taille est fixée à la déclaration et le tableau ne la connaît pas : sizeof(t) / sizeof(t[0]) la calcule dans la fonction où il est déclaré ; aucune vérification des bornes.",
+            "java": "Taille fixe (tableau.length) ; pour une taille variable, ArrayList<Integer> avec add(), get(i) et size().",
+            "c++": "std::vector est le tableau dynamique (push_back, size ; at(i) vérifie les bornes) ; std::array pour une taille fixe.",
+        },
+        "code": {
+            "python": r'''notes = [12, 15, 9]          # création
+notes.append(18)             # ajout en fin : [12, 15, 9, 18]
+print(notes[0], notes[-1])   # premier (indice 0) et dernier élément : 12 18
+notes[1] = 16                # modification
+print(len(notes))            # taille : 4
+
+for i in range(len(notes)):  # parcours par indice
+    print(i, notes[i])
+for n in notes:              # parcours direct des valeurs
+    print(n)''',
+            "c": r'''#include <stdio.h>
+
+int main(void) {
+    int notes[4] = {12, 15, 9, 18};                 /* taille fixée à la déclaration */
+    int taille = sizeof(notes) / sizeof(notes[0]);  /* 4 */
+
+    printf("%d %d\n", notes[0], notes[taille - 1]); /* premier et dernier : 12 18 */
+    notes[1] = 16;                                  /* modification */
+
+    for (int i = 0; i < taille; i++) {              /* parcours par indice */
+        printf("%d : %d\n", i, notes[i]);
+    }
+    return 0;
+}''',
+            "java": r'''import java.util.ArrayList;
+
+public class Tableau {
+    public static void main(String[] args) {
+        int[] notes = {12, 15, 9, 18};                     // taille fixe
+        System.out.println(notes[0] + " " + notes[notes.length - 1]);   // 12 18
+        notes[1] = 16;                                     // modification
+
+        for (int i = 0; i < notes.length; i++) {           // parcours par indice
+            System.out.println(i + " : " + notes[i]);
+        }
+
+        ArrayList<Integer> liste = new ArrayList<>();      // taille variable
+        liste.add(12);
+        liste.add(15);
+        System.out.println(liste.get(0) + " " + liste.size());   // 12 2
+    }
+}''',
+            "c++": r'''#include <iostream>
+#include <vector>
+
+int main() {
+    std::vector<int> notes = {12, 15, 9};        // tableau dynamique
+    notes.push_back(18);                         // ajout en fin
+    std::cout << notes[0] << " " << notes.back() << std::endl;   // 12 18
+    notes[1] = 16;                               // modification
+    std::cout << notes.size() << std::endl;      // taille : 4
+
+    for (size_t i = 0; i < notes.size(); i++) {  // parcours par indice
+        std::cout << i << " : " << notes[i] << std::endl;
+    }
+    for (int n : notes) {                        // parcours direct des valeurs
+        std::cout << n << " ";
+    }
+    std::cout << std::endl;
+    return 0;
+}''',
+        },
+    },
+    # ------------------------------------------------------------------ 37
+    {
+        "id": "dictionnaire",
+        "titre": "Dictionnaire : associer des clés à des valeurs",
+        "question": "Comment stocker des paires clé et valeur et retrouver une valeur à partir de sa clé ?",
+        "mots_cles": "dictionnaire, dict, map, hashmap, table associative, table de hachage, clé, clés, valeur, clé valeur, associer, association, annuaire, rechercher par clé, unordered_map",
+        "explication": "Un dictionnaire (ou table associative) associe à chaque clé une valeur, sans passer par des indices : on ajoute ou modifie avec dictionnaire[clé] = valeur, on relit avec dictionnaire[clé], on teste la présence d'une clé et on parcourt les paires. La recherche par clé est très rapide grâce au hachage. Exemple : un annuaire nom vers âge.",
+        "notes": {
+            "python": "dict est intégré au langage ; get(clé, défaut) évite l'erreur si la clé manque ; l'ordre d'insertion est conservé.",
+            "c": "Le C n'a pas de dictionnaire dans sa bibliothèque standard : on le simule avec un tableau de structures parcouru en séquence (ou une table de hachage à écrire soi-même).",
+            "java": "HashMap<K, V> de java.util : put, get, containsKey, entrySet pour parcourir ; TreeMap garde les clés triées.",
+            "c++": "std::map garde les clés triées, std::unordered_map utilise le hachage ; find() teste la présence sans créer la clé.",
+        },
+        "code": {
+            "python": r'''ages = {"Alice": 30, "Bob": 25}      # création
+ages["Chloé"] = 35                   # ajout
+ages["Bob"] = 26                     # modification
+print(ages["Alice"])                 # lecture : 30
+print("Bob" in ages)                 # présence d'une clé : True
+print(ages.get("Zoé", 0))            # valeur par défaut si absente : 0
+
+for nom, age in ages.items():        # parcours des paires
+    print(nom, age)''',
+            "c": r'''#include <stdio.h>
+#include <string.h>
+
+/* Pas de dictionnaire en C standard : un tableau de paires parcouru en séquence */
+struct Paire { char cle[20]; int valeur; };
+
+int chercher(struct Paire table[], int n, const char *cle) {
+    for (int i = 0; i < n; i++) {
+        if (strcmp(table[i].cle, cle) == 0) {
+            return table[i].valeur;
+        }
+    }
+    return -1;   /* clé absente */
+}
+
+int main(void) {
+    struct Paire ages[] = {{"Alice", 30}, {"Bob", 25}, {"Chloé", 35}};
+    int n = 3;
+    printf("%d\n", chercher(ages, n, "Alice"));   /* 30 */
+    printf("%d\n", chercher(ages, n, "Zoé"));     /* -1 */
+    return 0;
+}''',
+            "java": r'''import java.util.HashMap;
+import java.util.Map;
+
+public class Dictionnaire {
+    public static void main(String[] args) {
+        Map<String, Integer> ages = new HashMap<>();
+        ages.put("Alice", 30);                     // ajout
+        ages.put("Bob", 25);
+        ages.put("Bob", 26);                       // modification
+        System.out.println(ages.get("Alice"));     // lecture : 30
+        System.out.println(ages.containsKey("Bob"));       // présence : true
+        System.out.println(ages.getOrDefault("Zoé", 0));   // défaut si absente : 0
+
+        for (Map.Entry<String, Integer> e : ages.entrySet()) {   // parcours des paires
+            System.out.println(e.getKey() + " " + e.getValue());
+        }
+    }
+}''',
+            "c++": r'''#include <iostream>
+#include <map>
+#include <string>
+
+int main() {
+    std::map<std::string, int> ages = {{"Alice", 30}, {"Bob", 25}};
+    ages["Chloé"] = 35;                          // ajout
+    ages["Bob"] = 26;                            // modification
+    std::cout << ages["Alice"] << std::endl;     // lecture : 30
+    std::cout << (ages.find("Zoé") != ages.end()) << std::endl;   // présence : 0 (faux)
+
+    for (const auto& [nom, age] : ages) {        // parcours des paires (clés triées)
+        std::cout << nom << " " << age << std::endl;
+    }
+    return 0;
+}''',
+        },
+    },
+    # ------------------------------------------------------------------ 38
+    {
+        "id": "switch",
+        "titre": "Choix multiple avec switch (match)",
+        "question": "Comment choisir entre plusieurs cas selon la valeur d'une variable, par exemple un menu ?",
+        "mots_cles": "switch, case, match, choix multiple, cas, menu, sélection, selon, aiguillage, default, plusieurs cas, jour de la semaine",
+        "explication": "Quand une variable peut prendre plusieurs valeurs connues, une cascade de if devient lourde : switch compare la valeur à chaque case et exécute le bloc correspondant, avec un cas default pour toutes les autres valeurs. Exemple : afficher le nom du jour à partir de son numéro.",
+        "notes": {
+            "python": "match ... case existe depuis Python 3.10 (case _ est le cas par défaut) ; avant, on utilise if ... elif ou un dictionnaire.",
+            "c": "Sans break, l'exécution continue dans le case suivant (fall-through) ; switch n'accepte que des entiers ou des char.",
+            "java": "Depuis Java 14, la forme case 1 -> ... évite les break ; switch accepte aussi les String et les enum.",
+            "c++": "Comme en C : break obligatoire pour ne pas enchaîner les cas.",
+        },
+        "code": {
+            "python": r'''jour = 3
+
+match jour:                       # Python 3.10+
+    case 1:
+        print("lundi")
+    case 2:
+        print("mardi")
+    case 3:
+        print("mercredi")
+    case 6 | 7:                   # plusieurs valeurs pour un même cas
+        print("week-end")
+    case _:                       # cas par défaut
+        print("jour inconnu")''',
+            "c": r'''#include <stdio.h>
+
+int main(void) {
+    int jour = 3;
+
+    switch (jour) {
+        case 1:  printf("lundi\n");    break;   /* break : sinon on enchaîne le cas suivant */
+        case 2:  printf("mardi\n");    break;
+        case 3:  printf("mercredi\n"); break;
+        case 6:
+        case 7:  printf("week-end\n"); break;   /* deux valeurs pour un même cas */
+        default: printf("jour inconnu\n");
+    }
+    return 0;
+}''',
+            "java": r'''public class Switch {
+    public static void main(String[] args) {
+        int jour = 3;
+
+        switch (jour) {                     // forme « flèche » (Java 14+) : pas de break
+            case 1 -> System.out.println("lundi");
+            case 2 -> System.out.println("mardi");
+            case 3 -> System.out.println("mercredi");
+            case 6, 7 -> System.out.println("week-end");
+            default -> System.out.println("jour inconnu");
+        }
+    }
+}''',
+            "c++": r'''#include <iostream>
+
+int main() {
+    int jour = 3;
+
+    switch (jour) {
+        case 1:  std::cout << "lundi\n";    break;   // break : sinon on enchaîne le cas suivant
+        case 2:  std::cout << "mardi\n";    break;
+        case 3:  std::cout << "mercredi\n"; break;
+        case 6:
+        case 7:  std::cout << "week-end\n"; break;   // deux valeurs pour un même cas
+        default: std::cout << "jour inconnu\n";
+    }
+    return 0;
+}''',
+        },
+    },
+    # ------------------------------------------------------------------ 39
+    {
+        "id": "operateurs",
+        "titre": "Opérateurs arithmétiques, division entière et modulo",
+        "question": "Comment faire les calculs de base : addition, division entière, reste (modulo), incrémentation ?",
+        "mots_cles": "opérateur, opérateurs, arithmétique, calcul, calculer, addition, soustraction, multiplication, division, division entière, quotient, reste, modulo, incrémenter, incrémentation, décrémenter, priorité, parenthèses",
+        "explication": "Les opérateurs arithmétiques sont + - * / et % (le reste de la division entière). Selon le langage, la division de deux entiers donne un entier (le quotient) ou un réel ; le modulo sert à tester la parité ou à revenir dans un intervalle. Les raccourcis += et ++ modifient une variable sur place, et les parenthèses fixent la priorité des calculs.",
+        "notes": {
+            "python": "/ donne toujours un réel, // est la division entière, ** la puissance ; il n'y a pas de ++ (on écrit += 1).",
+            "c": "Entre deux int, / tronque (7 / 2 vaut 3) ; il suffit qu'un opérande soit double pour une division réelle ; ++ et -- existent en préfixe et en suffixe.",
+            "java": "Comme en C : 7 / 2 vaut 3, 7 / 2.0 vaut 3.5 ; Math.pow pour la puissance.",
+            "c++": "Comme en C ; std::pow de <cmath> pour la puissance.",
+        },
+        "code": {
+            "python": r'''a, b = 7, 2
+print(a + b, a - b, a * b)   # 9 5 14
+print(a / b)                 # 3.5  : division réelle
+print(a // b)                # 3    : division entière (quotient)
+print(a % b)                 # 1    : reste (modulo)
+print(a ** b)                # 49   : puissance
+
+a += 1                       # a = a + 1  (pas de ++ en Python)
+print(a, (a + b) * 2)        # 8 20 : les parenthèses fixent la priorité''',
+            "c": r'''#include <stdio.h>
+
+int main(void) {
+    int a = 7, b = 2;
+    printf("%d %d %d\n", a + b, a - b, a * b);   /* 9 5 14 */
+    printf("%d\n", a / b);                       /* 3   : division entière entre deux int */
+    printf("%f\n", (double) a / b);              /* 3.5 : division réelle */
+    printf("%d\n", a % b);                       /* 1   : reste (modulo) */
+
+    a++;                                         /* a = a + 1 */
+    a += 2;                                      /* a = a + 2 */
+    printf("%d %d\n", a, (a + b) * 2);           /* 10 24 : les parenthèses fixent la priorité */
+    return 0;
+}''',
+            "java": r'''public class Operateurs {
+    public static void main(String[] args) {
+        int a = 7, b = 2;
+        System.out.println((a + b) + " " + (a - b) + " " + a * b);   // 9 5 14
+        System.out.println(a / b);              // 3   : division entière entre deux int
+        System.out.println((double) a / b);     // 3.5 : division réelle
+        System.out.println(a % b);              // 1   : reste (modulo)
+        System.out.println(Math.pow(a, b));     // 49.0 : puissance
+
+        a++;                                    // a = a + 1
+        a += 2;                                 // a = a + 2
+        System.out.println(a + " " + (a + b) * 2);   // 10 24 : les parenthèses fixent la priorité
+    }
+}''',
+            "c++": r'''#include <iostream>
+#include <cmath>
+
+int main() {
+    int a = 7, b = 2;
+    std::cout << a + b << " " << a - b << " " << a * b << std::endl;   // 9 5 14
+    std::cout << a / b << std::endl;                        // 3   : division entière entre deux int
+    std::cout << static_cast<double>(a) / b << std::endl;   // 3.5 : division réelle
+    std::cout << a % b << std::endl;                        // 1   : reste (modulo)
+    std::cout << std::pow(a, b) << std::endl;               // 49  : puissance
+
+    a++;                                                    // a = a + 1
+    a += 2;                                                 // a = a + 2
+    std::cout << a << " " << (a + b) * 2 << std::endl;      // 10 24 : les parenthèses fixent la priorité
+    return 0;
+}''',
+        },
+    },
+    # ------------------------------------------------------------------ 40
+    {
+        "id": "concatenation",
+        "titre": "Concaténer et formater des chaînes de caractères",
+        "question": "Comment assembler du texte et des nombres dans une même chaîne ?",
+        "mots_cles": "concaténer, concaténation, assembler, joindre, coller, chaîne, chaînes, texte, formater, format, formatage, f-string, printf, interpolation, entier vers chaîne, str, to_string, message, join",
+        "explication": "Concaténer, c'est mettre bout à bout des chaînes ; pour y insérer un nombre, il faut soit le convertir en texte, soit utiliser une fonction de formatage qui décrit le résultat avec des emplacements (%d, {}) et permet aussi de fixer le nombre de décimales ou la largeur.",
+        "notes": {
+            "python": "L'opérateur + refuse de mélanger str et int : on convertit avec str() ou, mieux, on utilise une f-string comme f'{x:.2f}'.",
+            "c": "Il n'y a pas d'opérateur + sur les chaînes : strcat concatène dans un tableau assez grand, snprintf formate dans un tampon.",
+            "java": "+ convertit automatiquement les nombres en texte ; String.format et printf suivent la syntaxe de C ; StringBuilder pour de nombreuses concaténations.",
+            "c++": "+ fonctionne entre std::string ; std::to_string convertit un nombre ; std::ostringstream (ou std::format en C++20) pour formater.",
+        },
+        "code": {
+            "python": r'''nom = "Alice"
+age = 30
+prix = 3.14159
+
+message = "Bonjour " + nom + ", " + str(age) + " ans"   # str() : nombre vers texte
+print(message)
+print(f"Bonjour {nom}, {age} ans, prix {prix:.2f} €")     # f-string, 2 décimales
+print("-".join(["a", "b", "c"]))                          # a-b-c''',
+            "c": r'''#include <stdio.h>
+#include <string.h>
+
+int main(void) {
+    char message[100] = "Bonjour ";
+    strcat(message, "Alice");                  /* concaténation dans le tableau */
+    strcat(message, ", ");
+
+    char age[20];
+    snprintf(age, sizeof(age), "%d ans", 30);  /* nombre vers texte formaté */
+    strcat(message, age);
+    printf("%s\n", message);
+
+    printf("prix %.2f €\n", 3.14159);          /* formatage direct, 2 décimales */
+    return 0;
+}''',
+            "java": r'''public class Concatenation {
+    public static void main(String[] args) {
+        String nom = "Alice";
+        int age = 30;
+        double prix = 3.14159;
+
+        String message = "Bonjour " + nom + ", " + age + " ans";   // + convertit les nombres
+        System.out.println(message);
+        System.out.println(String.format("prix %.2f €", prix));   // 2 décimales
+        System.out.println(String.join("-", "a", "b", "c"));       // a-b-c
+    }
+}''',
+            "c++": r'''#include <iostream>
+#include <string>
+#include <sstream>
+#include <iomanip>
+
+int main() {
+    std::string nom = "Alice";
+    int age = 30;
+    double prix = 3.14159;
+
+    std::string message = "Bonjour " + nom + ", " + std::to_string(age) + " ans";
+    std::cout << message << std::endl;
+
+    std::ostringstream flux;                              // formatage dans un flux
+    flux << "prix " << std::fixed << std::setprecision(2) << prix << " €";
+    std::cout << flux.str() << std::endl;
+    return 0;
+}''',
+        },
+    },
+    # ------------------------------------------------------------------ 41
+    {
+        "id": "commentaires",
+        "titre": "Écrire des commentaires dans le code",
+        "question": "Comment mettre un commentaire dans le code ?",
+        "mots_cles": "commentaire, commentaires, commenter, annoter, annotation, documentation, documenter, docstring, javadoc, remarque, ignoré, désactiver du code",
+        "explication": "Un commentaire est un texte ignoré par le compilateur ou l'interpréteur : il explique le pourquoi du code aux humains, documente une fonction ou désactive temporairement une ligne. Il existe des commentaires de fin de ligne et des commentaires de bloc sur plusieurs lignes.",
+        "notes": {
+            "python": "# jusqu'à la fin de la ligne ; une chaîne placée en tête d'une fonction est sa docstring, affichée par help().",
+            "c": "/* ... */ pour un bloc, // pour la fin de ligne (depuis C99) ; les commentaires de bloc ne s'imbriquent pas.",
+            "java": "// et /* ... */ comme en C ; /** ... */ est un commentaire Javadoc, exploité par l'outil de documentation.",
+            "c++": "// et /* ... */ comme en C.",
+        },
+        "code": {
+            "python": r'''# Un commentaire sur une ligne : ignoré par l'interpréteur
+x = 1  # commentaire en fin de ligne
+
+def carre(n):
+    """Docstring : documente la fonction (help(carre) l'affiche)."""
+    return n * n
+
+# print("cette ligne est désactivée")
+print(carre(x))''',
+            "c": r'''#include <stdio.h>
+
+/* Un commentaire de bloc : peut s'étendre
+   sur plusieurs lignes */
+int main(void) {
+    int x = 1;   // commentaire de fin de ligne (C99)
+    /* printf("cette ligne est désactivée\n"); */
+    printf("%d\n", x);
+    return 0;
+}''',
+            "java": r'''/**
+ * Commentaire de documentation (Javadoc) : décrit la classe ou la méthode.
+ */
+public class Commentaires {
+    /* Commentaire de bloc
+       sur plusieurs lignes */
+    public static void main(String[] args) {
+        int x = 1;   // commentaire de fin de ligne
+        // System.out.println("cette ligne est désactivée");
+        System.out.println(x);
+    }
+}''',
+            "c++": r'''#include <iostream>
+
+/* Un commentaire de bloc : peut s'étendre
+   sur plusieurs lignes */
+int main() {
+    int x = 1;   // commentaire de fin de ligne
+    // std::cout << "cette ligne est désactivée";
+    std::cout << x << std::endl;
+    return 0;
+}''',
+        },
+    },
+    # ------------------------------------------------------------------ 42
+    {
+        "id": "structure",
+        "titre": "Regrouper des données dans une structure ou une classe",
+        "question": "Comment créer un type avec plusieurs champs, par exemple une personne avec un nom et un âge ?",
+        "mots_cles": "structure, struct, classe, class, objet, champ, champs, attribut, attributs, enregistrement, record, type personnalisé, constructeur, méthode, instance, objet, programmation orientée objet",
+        "explication": "Une structure (ou une classe) regroupe sous un seul type plusieurs champs de types différents ; on crée ensuite des valeurs de ce type et on accède à chaque champ avec le point. Une classe ajoute des méthodes, c'est-à-dire des fonctions qui agissent sur les champs de l'objet.",
+        "notes": {
+            "python": "class définit le type ; __init__ est le constructeur et self désigne l'objet courant ; @dataclass génère __init__ et __repr__ automatiquement.",
+            "c": "struct ne contient que des champs, pas de méthodes : on écrit des fonctions qui reçoivent la structure (ou un pointeur dessus, accès avec ->).",
+            "java": "Tout est classe ; les champs sont souvent privés avec des accesseurs ; record Personne(String nom, int age) (Java 16) génère constructeur, accesseurs et toString.",
+            "c++": "struct et class sont identiques à la visibilité par défaut près (public pour struct) ; le constructeur porte le nom de la classe.",
+        },
+        "code": {
+            "python": r'''class Personne:
+    def __init__(self, nom, age):     # constructeur
+        self.nom = nom                # champs (attributs)
+        self.age = age
+
+    def se_presenter(self):           # méthode
+        print(f"Je suis {self.nom}, {self.age} ans")
+
+p = Personne("Alice", 30)             # création d'un objet
+p.age += 1                            # accès à un champ
+p.se_presenter()                      # Je suis Alice, 31 ans''',
+            "c": r'''#include <stdio.h>
+#include <string.h>
+
+struct Personne {          /* type avec plusieurs champs */
+    char nom[50];
+    int age;
+};
+
+void se_presenter(const struct Personne *p) {   /* pas de méthode : une fonction */
+    printf("Je suis %s, %d ans\n", p->nom, p->age);
+}
+
+int main(void) {
+    struct Personne p;
+    strcpy(p.nom, "Alice");
+    p.age = 30;
+    p.age += 1;            /* accès à un champ */
+    se_presenter(&p);      /* Je suis Alice, 31 ans */
+    return 0;
+}''',
+            "java": r'''public class Personne {
+    private String nom;                     // champs
+    private int age;
+
+    public Personne(String nom, int age) {  // constructeur
+        this.nom = nom;
+        this.age = age;
+    }
+
+    public void sePresenter() {             // méthode
+        System.out.println("Je suis " + nom + ", " + age + " ans");
+    }
+
+    public static void main(String[] args) {
+        Personne p = new Personne("Alice", 30);   // création d'un objet
+        p.age += 1;                               // accès à un champ (même classe)
+        p.sePresenter();                          // Je suis Alice, 31 ans
+    }
+}''',
+            "c++": r'''#include <iostream>
+#include <string>
+
+struct Personne {                          // champs publics par défaut
+    std::string nom;
+    int age;
+
+    Personne(std::string n, int a) : nom(n), age(a) {}   // constructeur
+
+    void se_presenter() const {            // méthode
+        std::cout << "Je suis " << nom << ", " << age << " ans" << std::endl;
+    }
+};
+
+int main() {
+    Personne p("Alice", 30);               // création d'un objet
+    p.age += 1;                            // accès à un champ
+    p.se_presenter();                      // Je suis Alice, 31 ans
+    return 0;
+}''',
+        },
+    },
+    # ------------------------------------------------------------------ 43
+    {
+        "id": "gestion_erreurs",
+        "titre": "Gérer une erreur (exception ou code de retour)",
+        "question": "Comment empêcher le programme de planter quand une opération échoue, par exemple une division par zéro ?",
+        "mots_cles": "erreur, erreurs, exception, exceptions, try, except, catch, finally, throw, raise, gérer, capturer, lever, planter, plantage, division par zéro, code de retour, errno, robuste",
+        "explication": "Une opération peut échouer (division par zéro, texte qui n'est pas un nombre, fichier absent). Les langages à exceptions signalent l'échec en levant une exception que l'appelant capture dans un bloc try catch pour réagir sans arrêter le programme ; le C, lui, renvoie un code de retour ou une valeur spéciale que l'on doit tester après chaque appel.",
+        "notes": {
+            "python": "try / except ValueError / else / finally ; raise lève une exception ; capturer Exception tout court masque les vraies erreurs.",
+            "c": "Pas d'exceptions : on teste la valeur de retour (NULL, -1, 0) et errno ; perror affiche le message d'erreur système.",
+            "java": "Les exceptions vérifiées (IOException) doivent être capturées ou déclarées avec throws ; ArithmeticException pour la division entière par zéro.",
+            "c++": "try / catch avec des types (std::exception, std::invalid_argument) ; throw lève ; catch (...) attrape tout.",
+        },
+        "code": {
+            "python": r'''def diviser(a, b):
+    if b == 0:
+        raise ValueError("division par zéro")   # lever une exception
+    return a / b
+
+try:
+    n = int(input("Un nombre ? "))       # peut lever ValueError
+    print(diviser(10, n))
+except ValueError as e:                  # capturer l'erreur
+    print("Erreur :", e)
+finally:                                 # exécuté dans tous les cas
+    print("fin")''',
+            "c": r'''#include <stdio.h>
+#include <errno.h>
+
+/* Pas d'exceptions en C : on renvoie un code d'erreur et le résultat par pointeur */
+int diviser(int a, int b, int *resultat) {
+    if (b == 0) {
+        return -1;             /* échec */
+    }
+    *resultat = a / b;
+    return 0;                  /* succès */
+}
+
+int main(void) {
+    int r;
+    if (diviser(10, 0, &r) != 0) {
+        printf("Erreur : division par zéro\n");
+    }
+    FILE *f = fopen("absent.txt", "r");
+    if (f == NULL) {           /* valeur spéciale + errno */
+        perror("fopen");       /* fopen: No such file or directory */
+        return 1;
+    }
+    fclose(f);
+    return 0;
+}''',
+            "java": r'''public class Erreurs {
+    static double diviser(int a, int b) {
+        if (b == 0) {
+            throw new IllegalArgumentException("division par zéro");   // lever
+        }
+        return (double) a / b;
+    }
+
+    public static void main(String[] args) {
+        try {
+            int n = Integer.parseInt("abc");        // NumberFormatException
+            System.out.println(diviser(10, n));
+        } catch (NumberFormatException e) {         // capturer (le cas le plus précis d'abord)
+            System.out.println("Ce n'est pas un nombre");
+        } catch (IllegalArgumentException e) {
+            System.out.println("Erreur : " + e.getMessage());
+        } finally {                                 // exécuté dans tous les cas
+            System.out.println("fin");
+        }
+    }
+}''',
+            "c++": r'''#include <iostream>
+#include <stdexcept>
+#include <string>
+
+double diviser(int a, int b) {
+    if (b == 0) {
+        throw std::invalid_argument("division par zéro");   // lever
+    }
+    return static_cast<double>(a) / b;
+}
+
+int main() {
+    try {
+        int n = std::stoi("abc");                // lève std::invalid_argument
+        std::cout << diviser(10, n) << std::endl;
+    } catch (const std::invalid_argument& e) {   // capturer
+        std::cout << "Erreur : " << e.what() << std::endl;
+    } catch (...) {                              // tout le reste
+        std::cout << "Erreur inconnue" << std::endl;
+    }
+    std::cout << "fin" << std::endl;
+    return 0;
+}''',
+        },
+    },
 ]
 
 

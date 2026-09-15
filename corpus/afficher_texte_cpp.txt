@@ -1,0 +1,13 @@
+Titre : Afficher du texte à l'écran (Hello, world)
+Langage : c++
+Question : Comment afficher un message à l'écran ?
+Mots-clés : afficher, affichage, écran, message, texte, imprimer, print, printf, println, cout, hello, world, bonjour, sortie, console, premier programme, main, point d'entrée
+Explication : Tout programme commence par un point d'entrée ; on y appelle la fonction d'affichage de la bibliothèque standard avec le texte à écrire, suivi d'un retour à la ligne. C'est le premier programme à écrire dans un nouveau langage : il vérifie que l'on sait compiler et exécuter. std::cout et std::endl viennent de <iostream> ; compiler avec g++ hello.cpp -o hello.
+Code :
+#include <iostream>
+
+int main() {
+    std::cout << "Bonjour, monde !" << std::endl;
+    std::cout << "Un entier : " << 42 << ", un réel : " << 3.14 << "\n";
+    return 0;
+}

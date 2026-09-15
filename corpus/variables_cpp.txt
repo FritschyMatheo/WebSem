@@ -1,0 +1,23 @@
+Titre : Déclarer des variables et les types de base
+Langage : c++
+Question : Comment déclarer une variable et quels sont les types de base ?
+Mots-clés : variable, variables, déclarer, déclaration, type, types, entier, int, réel, float, double, chaîne, string, booléen, bool, boolean, caractère, char, affectation, affecter, valeur, constante
+Explication : Une variable est un nom associé à une valeur en mémoire. On la déclare (avec son type dans les langages typés statiquement), on lui affecte une valeur avec =, et on peut la modifier ensuite. Les types de base sont l'entier, le réel, le booléen, le caractère et la chaîne de caractères. auto déduit le type depuis la valeur ; std::string vient de <string> ; const ou constexpr pour une constante.
+Code :
+#include <iostream>
+#include <string>
+
+int main() {
+    int age = 20;                // entier
+    double taille = 1.75;        // réel
+    char initiale = 'A';         // caractère
+    std::string nom = "Alice";   // chaîne
+    bool majeur = true;          // booléen
+    const double PI = 3.14159;   // constante
+    auto ville = std::string("Paris");   // type déduit
+
+    age = age + 1;               // une variable peut changer de valeur
+    std::cout << nom << " " << age << " " << taille << " " << initiale << " "
+              << std::boolalpha << majeur << " " << ville << " " << PI << std::endl;
+    return 0;
+}

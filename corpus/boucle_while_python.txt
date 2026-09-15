@@ -1,0 +1,17 @@
+Titre : Boucle while : répéter tant qu'une condition est vraie
+Langage : python
+Question : Comment répéter des instructions tant qu'une condition reste vraie ?
+Mots-clés : boucle, boucles, while, tant que, tant, répéter, condition, jusqu'à, do while, itération, boucle infinie, arrêt, compteur, sentinelle
+Explication : La boucle while teste sa condition avant chaque tour : tant qu'elle est vraie, le bloc est exécuté. On l'utilise quand le nombre de répétitions n'est pas connu d'avance (attendre une saisie correcte, diviser jusqu'à zéro). Il faut que quelque chose dans le bloc finisse par rendre la condition fausse, sinon la boucle est infinie. La variante do while exécute le bloc au moins une fois avant de tester. Pas de do while en Python : on écrit while True: avec un break pour sortir.
+Code :
+n = 20
+while n > 0:               # tant que la condition est vraie
+    print(n, end=" ")
+    n = n // 2             # 20 10 5 2 1
+print()
+
+# équivalent de do while : au moins un tour, puis test
+while True:
+    reponse = input("Continuer ? (o/n) ")
+    if reponse == "n":
+        break

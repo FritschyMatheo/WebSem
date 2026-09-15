@@ -1,0 +1,9 @@
+Titre : Afficher du texte à l'écran (Hello, world)
+Langage : python
+Question : Comment afficher un message à l'écran ?
+Mots-clés : afficher, affichage, écran, message, texte, imprimer, print, printf, println, cout, hello, world, bonjour, sortie, console, premier programme, main, point d'entrée
+Explication : Tout programme commence par un point d'entrée ; on y appelle la fonction d'affichage de la bibliothèque standard avec le texte à écrire, suivi d'un retour à la ligne. C'est le premier programme à écrire dans un nouveau langage : il vérifie que l'on sait compiler et exécuter. Pas de point d'entrée obligatoire : le fichier est exécuté de haut en bas ; print() ajoute lui-même le retour à la ligne.
+Code :
+print("Bonjour, monde !")
+print("Deux", "valeurs", 42)          # séparées par un espace
+print("Sans retour à la ligne", end="")

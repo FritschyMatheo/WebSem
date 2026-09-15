@@ -1,0 +1,18 @@
+Titre : Gérer une erreur (exception ou code de retour)
+Langage : python
+Question : Comment empêcher le programme de planter quand une opération échoue, par exemple une division par zéro ?
+Mots-clés : erreur, erreurs, exception, exceptions, try, except, catch, finally, throw, raise, gérer, capturer, lever, planter, plantage, division par zéro, code de retour, errno, robuste
+Explication : Une opération peut échouer (division par zéro, texte qui n'est pas un nombre, fichier absent). Les langages à exceptions signalent l'échec en levant une exception que l'appelant capture dans un bloc try catch pour réagir sans arrêter le programme ; le C, lui, renvoie un code de retour ou une valeur spéciale que l'on doit tester après chaque appel. try / except ValueError / else / finally ; raise lève une exception ; capturer Exception tout court masque les vraies erreurs.
+Code :
+def diviser(a, b):
+    if b == 0:
+        raise ValueError("division par zéro")   # lever une exception
+    return a / b
+
+try:
+    n = int(input("Un nombre ? "))       # peut lever ValueError
+    print(diviser(10, n))
+except ValueError as e:                  # capturer l'erreur
+    print("Erreur :", e)
+finally:                                 # exécuté dans tous les cas
+    print("fin")

@@ -1,0 +1,24 @@
+Titre : Concaténer et formater des chaînes de caractères
+Langage : c++
+Question : Comment assembler du texte et des nombres dans une même chaîne ?
+Mots-clés : concaténer, concaténation, assembler, joindre, coller, chaîne, chaînes, texte, formater, format, formatage, f-string, printf, interpolation, entier vers chaîne, str, to_string, message, join
+Explication : Concaténer, c'est mettre bout à bout des chaînes ; pour y insérer un nombre, il faut soit le convertir en texte, soit utiliser une fonction de formatage qui décrit le résultat avec des emplacements (%d, {}) et permet aussi de fixer le nombre de décimales ou la largeur. + fonctionne entre std::string ; std::to_string convertit un nombre ; std::ostringstream (ou std::format en C++20) pour formater.
+Code :
+#include <iostream>
+#include <string>
+#include <sstream>
+#include <iomanip>
+
+int main() {
+    std::string nom = "Alice";
+    int age = 30;
+    double prix = 3.14159;
+
+    std::string message = "Bonjour " + nom + ", " + std::to_string(age) + " ans";
+    std::cout << message << std::endl;
+
+    std::ostringstream flux;                              // formatage dans un flux
+    flux << "prix " << std::fixed << std::setprecision(2) << prix << " €";
+    std::cout << flux.str() << std::endl;
+    return 0;
+}

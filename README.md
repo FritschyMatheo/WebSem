@@ -93,7 +93,11 @@ Méthodes de scoring sélectionnables : `booleen`, `tfidf` (défaut), `tfidf-skl
 
 ## Le corpus
 
-`corpus/` contient une fiche par **sujet × langage** (25 sujets × Python, C, Java, C++ = 100 fichiers).
+`corpus/` contient une fiche par **sujet × langage** (43 sujets × Python, C, Java, C++ = 172 fichiers) :
+les bases du langage (afficher, variables, saisie clavier, conditions, boucles for / while / imbriquées,
+break et continue, fonctions, récursivité, tableaux, dictionnaires, switch, opérateurs, concaténation,
+commentaires, structures et classes, gestion des erreurs) et des petits algorithmes classiques
+(somme, moyenne, tri, recherche, PGCD, palindrome, fichiers…).
 Format d'une fiche, par exemple `corpus/somme_c.txt` :
 
 ```
@@ -132,7 +136,7 @@ n'est trouvé par aucun fichier en naïf (« PGCD », « pgcd, ») mais par quat
 
 ## Limites connues
 
-- Le corpus est minuscule (100 fiches) : les embeddings entraînés dessus (`word2vec`, `doc2vec`)
+- Le corpus est minuscule (172 fiches) : les embeddings entraînés dessus (`word2vec`, `doc2vec`)
   sont peu fiables, ce qui est en soi une bonne illustration du cours. TF-IDF et BM25 sont les
   méthodes les plus robustes ici.
 - Le stemmer du cours est volontairement rudimentaire (« doublons » → « doubl », « doublon » → « doublon ») ;

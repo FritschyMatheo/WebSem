@@ -1,0 +1,22 @@
+Titre : Opérateurs arithmétiques, division entière et modulo
+Langage : c++
+Question : Comment faire les calculs de base : addition, division entière, reste (modulo), incrémentation ?
+Mots-clés : opérateur, opérateurs, arithmétique, calcul, calculer, addition, soustraction, multiplication, division, division entière, quotient, reste, modulo, incrémenter, incrémentation, décrémenter, priorité, parenthèses
+Explication : Les opérateurs arithmétiques sont + - * / et % (le reste de la division entière). Selon le langage, la division de deux entiers donne un entier (le quotient) ou un réel ; le modulo sert à tester la parité ou à revenir dans un intervalle. Les raccourcis += et ++ modifient une variable sur place, et les parenthèses fixent la priorité des calculs. Comme en C ; std::pow de <cmath> pour la puissance.
+Code :
+#include <iostream>
+#include <cmath>
+
+int main() {
+    int a = 7, b = 2;
+    std::cout << a + b << " " << a - b << " " << a * b << std::endl;   // 9 5 14
+    std::cout << a / b << std::endl;                        // 3   : division entière entre deux int
+    std::cout << static_cast<double>(a) / b << std::endl;   // 3.5 : division réelle
+    std::cout << a % b << std::endl;                        // 1   : reste (modulo)
+    std::cout << std::pow(a, b) << std::endl;               // 49  : puissance
+
+    a++;                                                    // a = a + 1
+    a += 2;                                                 // a = a + 2
+    std::cout << a << " " << (a + b) * 2 << std::endl;      // 10 24 : les parenthèses fixent la priorité
+    return 0;
+}

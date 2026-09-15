@@ -1,0 +1,24 @@
+Titre : Dictionnaire : associer des clés à des valeurs
+Langage : java
+Question : Comment stocker des paires clé et valeur et retrouver une valeur à partir de sa clé ?
+Mots-clés : dictionnaire, dict, map, hashmap, table associative, table de hachage, clé, clés, valeur, clé valeur, associer, association, annuaire, rechercher par clé, unordered_map
+Explication : Un dictionnaire (ou table associative) associe à chaque clé une valeur, sans passer par des indices : on ajoute ou modifie avec dictionnaire[clé] = valeur, on relit avec dictionnaire[clé], on teste la présence d'une clé et on parcourt les paires. La recherche par clé est très rapide grâce au hachage. Exemple : un annuaire nom vers âge. HashMap<K, V> de java.util : put, get, containsKey, entrySet pour parcourir ; TreeMap garde les clés triées.
+Code :
+import java.util.HashMap;
+import java.util.Map;
+
+public class Dictionnaire {
+    public static void main(String[] args) {
+        Map<String, Integer> ages = new HashMap<>();
+        ages.put("Alice", 30);                     // ajout
+        ages.put("Bob", 25);
+        ages.put("Bob", 26);                       // modification
+        System.out.println(ages.get("Alice"));     // lecture : 30
+        System.out.println(ages.containsKey("Bob"));       // présence : true
+        System.out.println(ages.getOrDefault("Zoé", 0));   // défaut si absente : 0
+
+        for (Map.Entry<String, Integer> e : ages.entrySet()) {   // parcours des paires
+            System.out.println(e.getKey() + " " + e.getValue());
+        }
+    }
+}

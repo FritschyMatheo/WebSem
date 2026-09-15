@@ -1,0 +1,14 @@
+Titre : Lire une valeur saisie au clavier
+Langage : python
+Question : Comment demander à l'utilisateur de saisir un nombre ou un texte ?
+Mots-clés : saisie, saisir, clavier, lire, entrée, input, scanf, scanner, cin, utilisateur, demander, taper, nombre, texte, console, stdin, interactif
+Explication : On affiche une invite, puis on lit ce que l'utilisateur tape sur l'entrée standard. La saisie arrive sous forme de texte : pour obtenir un nombre, il faut la convertir (ou utiliser une fonction de lecture typée), et prévoir le cas où la saisie n'est pas valide. input() renvoie toujours une chaîne ; int() ou float() la convertissent, et lèvent ValueError si le texte n'est pas un nombre.
+Code :
+nom = input("Votre nom ? ")
+age = int(input("Votre âge ? "))        # input() renvoie une chaîne : on convertit
+print(f"Bonjour {nom}, vous avez {age} ans.")
+
+try:
+    taille = float(input("Votre taille en m ? "))
+except ValueError:
+    print("Ce n'est pas un nombre.")

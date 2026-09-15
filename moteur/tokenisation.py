@@ -30,8 +30,8 @@ STOPWORDS_QUESTIONS = {
     "souhaite", "aimerais", "besoin", "savoir", "sais", "comment", "quel", "quelle", "quels",
     "quelles", "est-ce", "exemple", "code", "donne", "donner", "montre", "montrer", "moi",
     "stp", "svp", "merci", "bonjour", "salut", "hello", "écrire", "écrit",
-    # un peu d'anglais
-    "the", "an", "of", "to", "in", "how", "do", "i", "you", "is", "are", "for",
+    # un peu d'anglais (pas « for » : c'est le mot-clé de la fiche « boucle for »)
+    "the", "an", "of", "to", "in", "how", "do", "i", "you", "is", "are",
 }
 
 STOPWORDS = STOPWORDS_COURS | STOPWORDS_QUESTIONS

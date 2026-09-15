@@ -1,0 +1,23 @@
+Titre : Lire une valeur saisie au clavier
+Langage : c++
+Question : Comment demander à l'utilisateur de saisir un nombre ou un texte ?
+Mots-clés : saisie, saisir, clavier, lire, entrée, input, scanf, scanner, cin, utilisateur, demander, taper, nombre, texte, console, stdin, interactif
+Explication : On affiche une invite, puis on lit ce que l'utilisateur tape sur l'entrée standard. La saisie arrive sous forme de texte : pour obtenir un nombre, il faut la convertir (ou utiliser une fonction de lecture typée), et prévoir le cas où la saisie n'est pas valide. std::cin >> lit un mot ou un nombre ; std::getline(std::cin, s) lit une ligne entière.
+Code :
+#include <iostream>
+#include <string>
+
+int main() {
+    std::string nom;
+    int age;
+
+    std::cout << "Votre nom ? ";
+    std::getline(std::cin, nom);        // une ligne entière
+    std::cout << "Votre âge ? ";
+    if (!(std::cin >> age)) {           // échec si ce n'est pas un nombre
+        std::cout << "Ce n'est pas un nombre." << std::endl;
+        return 1;
+    }
+    std::cout << "Bonjour " << nom << ", vous avez " << age << " ans." << std::endl;
+    return 0;
+}

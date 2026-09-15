@@ -1,0 +1,20 @@
+Titre : Définir et appeler une fonction
+Langage : java
+Question : Comment écrire une fonction avec des paramètres et une valeur de retour ?
+Mots-clés : fonction, fonctions, définir, déclarer, appeler, appel, paramètre, paramètres, argument, arguments, valeur de retour, return, retourner, renvoyer, méthode, procédure, void, réutiliser, découper, sous-programme
+Explication : Une fonction regroupe des instructions sous un nom pour les réutiliser : on la définit une fois avec ses paramètres (les valeurs qu'elle reçoit) et son résultat (renvoyé par return), puis on l'appelle autant de fois qu'on veut. Une fonction sans résultat sert seulement à son effet (afficher, modifier). Exemple : aire d'un rectangle et message de bienvenue. Une fonction est une méthode d'une classe ; static permet de l'appeler sans créer d'objet.
+Code :
+public class Fonctions {
+    static int aireRectangle(int largeur, int hauteur) {   // méthode statique avec retour
+        return largeur * hauteur;
+    }
+
+    static void saluer(String nom) {                       // void : ne renvoie rien
+        System.out.println("Bonjour " + nom);
+    }
+
+    public static void main(String[] args) {
+        System.out.println(aireRectangle(3, 4));           // appel : 12
+        saluer("Alice");
+    }
+}

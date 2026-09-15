@@ -1,0 +1,25 @@
+Titre : Regrouper des données dans une structure ou une classe
+Langage : java
+Question : Comment créer un type avec plusieurs champs, par exemple une personne avec un nom et un âge ?
+Mots-clés : structure, struct, classe, class, objet, champ, champs, attribut, attributs, enregistrement, record, type personnalisé, constructeur, méthode, instance, objet, programmation orientée objet
+Explication : Une structure (ou une classe) regroupe sous un seul type plusieurs champs de types différents ; on crée ensuite des valeurs de ce type et on accède à chaque champ avec le point. Une classe ajoute des méthodes, c'est-à-dire des fonctions qui agissent sur les champs de l'objet. Tout est classe ; les champs sont souvent privés avec des accesseurs ; record Personne(String nom, int age) (Java 16) génère constructeur, accesseurs et toString.
+Code :
+public class Personne {
+    private String nom;                     // champs
+    private int age;
+
+    public Personne(String nom, int age) {  // constructeur
+        this.nom = nom;
+        this.age = age;
+    }
+
+    public void sePresenter() {             // méthode
+        System.out.println("Je suis " + nom + ", " + age + " ans");
+    }
+
+    public static void main(String[] args) {
+        Personne p = new Personne("Alice", 30);   // création d'un objet
+        p.age += 1;                               // accès à un champ (même classe)
+        p.sePresenter();                          // Je suis Alice, 31 ans
+    }
+}

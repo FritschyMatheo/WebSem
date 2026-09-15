@@ -1,0 +1,15 @@
+Titre : Écrire des commentaires dans le code
+Langage : python
+Question : Comment mettre un commentaire dans le code ?
+Mots-clés : commentaire, commentaires, commenter, annoter, annotation, documentation, documenter, docstring, javadoc, remarque, ignoré, désactiver du code
+Explication : Un commentaire est un texte ignoré par le compilateur ou l'interpréteur : il explique le pourquoi du code aux humains, documente une fonction ou désactive temporairement une ligne. Il existe des commentaires de fin de ligne et des commentaires de bloc sur plusieurs lignes. # jusqu'à la fin de la ligne ; une chaîne placée en tête d'une fonction est sa docstring, affichée par help().
+Code :
+# Un commentaire sur une ligne : ignoré par l'interpréteur
+x = 1  # commentaire en fin de ligne
+
+def carre(n):
+    """Docstring : documente la fonction (help(carre) l'affiche)."""
+    return n * n
+
+# print("cette ligne est désactivée")
+print(carre(x))

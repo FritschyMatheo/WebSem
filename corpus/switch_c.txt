@@ -1,0 +1,21 @@
+Titre : Choix multiple avec switch (match)
+Langage : c
+Question : Comment choisir entre plusieurs cas selon la valeur d'une variable, par exemple un menu ?
+Mots-clés : switch, case, match, choix multiple, cas, menu, sélection, selon, aiguillage, default, plusieurs cas, jour de la semaine
+Explication : Quand une variable peut prendre plusieurs valeurs connues, une cascade de if devient lourde : switch compare la valeur à chaque case et exécute le bloc correspondant, avec un cas default pour toutes les autres valeurs. Exemple : afficher le nom du jour à partir de son numéro. Sans break, l'exécution continue dans le case suivant (fall-through) ; switch n'accepte que des entiers ou des char.
+Code :
+#include <stdio.h>
+
+int main(void) {
+    int jour = 3;
+
+    switch (jour) {
+        case 1:  printf("lundi\n");    break;   /* break : sinon on enchaîne le cas suivant */
+        case 2:  printf("mardi\n");    break;
+        case 3:  printf("mercredi\n"); break;
+        case 6:
+        case 7:  printf("week-end\n"); break;   /* deux valeurs pour un même cas */
+        default: printf("jour inconnu\n");
+    }
+    return 0;
+}

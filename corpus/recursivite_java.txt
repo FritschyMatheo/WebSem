@@ -1,0 +1,28 @@
+Titre : Écrire une fonction récursive
+Langage : java
+Question : Comment écrire une fonction qui s'appelle elle-même ?
+Mots-clés : récursivité, récursif, récursive, récursion, recursion, s'appelle elle-même, cas de base, cas d'arrêt, appel récursif, pile, compte à rebours, somme des entiers
+Explication : Une fonction récursive résout un problème en s'appelant elle-même sur un problème plus petit. Elle a toujours un cas de base (la condition d'arrêt, où l'on répond sans nouvel appel) et un cas récursif qui se rapproche du cas de base ; sans cas de base, les appels s'empilent jusqu'au débordement de pile. Exemple : compte à rebours et somme des entiers de 1 à n. Une récursion trop profonde lève StackOverflowError.
+Code :
+public class Recursivite {
+    static void compteARebours(int n) {
+        if (n == 0) {                 // cas de base : on s'arrête
+            System.out.println("Partez !");
+            return;
+        }
+        System.out.println(n);
+        compteARebours(n - 1);        // cas récursif : problème plus petit
+    }
+
+    static int sommeJusqua(int n) {
+        if (n == 0) {
+            return 0;                 // cas de base
+        }
+        return n + sommeJusqua(n - 1);
+    }
+
+    public static void main(String[] args) {
+        compteARebours(3);            // 3 2 1 Partez !
+        System.out.println(sommeJusqua(10));   // 55
+    }
+}

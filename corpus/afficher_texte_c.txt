@@ -1,0 +1,13 @@
+Titre : Afficher du texte à l'écran (Hello, world)
+Langage : c
+Question : Comment afficher un message à l'écran ?
+Mots-clés : afficher, affichage, écran, message, texte, imprimer, print, printf, println, cout, hello, world, bonjour, sortie, console, premier programme, main, point d'entrée
+Explication : Tout programme commence par un point d'entrée ; on y appelle la fonction d'affichage de la bibliothèque standard avec le texte à écrire, suivi d'un retour à la ligne. C'est le premier programme à écrire dans un nouveau langage : il vérifie que l'on sait compiler et exécuter. Le point d'entrée est la fonction main ; printf vient de <stdio.h> et \n fait le retour à la ligne. Compiler avec gcc hello.c -o hello.
+Code :
+#include <stdio.h>
+
+int main(void) {
+    printf("Bonjour, monde !\n");
+    printf("Un entier : %d, un réel : %.2f\n", 42, 3.14159);
+    return 0;   /* 0 = tout s'est bien passé */
+}

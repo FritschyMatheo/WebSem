@@ -1,0 +1,16 @@
+Titre : Boucles imbriquées (table de multiplication)
+Langage : java
+Question : Comment afficher une table de multiplication avec deux boucles imbriquées ?
+Mots-clés : boucles imbriquées, imbriquer, imbriquée, imbriquées, double boucle, table de multiplication, grille, matrice, lignes, colonnes, deux dimensions
+Explication : Une boucle placée dans une autre : pour chaque tour de la boucle externe (une ligne), la boucle interne parcourt toutes les colonnes. Le nombre total de tours est le produit des deux ; c'est le schéma pour parcourir une grille, une matrice ou comparer chaque paire d'éléments. printf avec %4d aligne les colonnes.
+Code :
+public class Table {
+    public static void main(String[] args) {
+        for (int ligne = 1; ligne <= 5; ligne++) {           // boucle externe
+            for (int colonne = 1; colonne <= 5; colonne++) { // boucle interne
+                System.out.printf("%4d", ligne * colonne);
+            }
+            System.out.println();                            // fin de la ligne
+        }
+    }
+}

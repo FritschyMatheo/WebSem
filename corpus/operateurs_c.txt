@@ -1,0 +1,20 @@
+Titre : Opérateurs arithmétiques, division entière et modulo
+Langage : c
+Question : Comment faire les calculs de base : addition, division entière, reste (modulo), incrémentation ?
+Mots-clés : opérateur, opérateurs, arithmétique, calcul, calculer, addition, soustraction, multiplication, division, division entière, quotient, reste, modulo, incrémenter, incrémentation, décrémenter, priorité, parenthèses
+Explication : Les opérateurs arithmétiques sont + - * / et % (le reste de la division entière). Selon le langage, la division de deux entiers donne un entier (le quotient) ou un réel ; le modulo sert à tester la parité ou à revenir dans un intervalle. Les raccourcis += et ++ modifient une variable sur place, et les parenthèses fixent la priorité des calculs. Entre deux int, / tronque (7 / 2 vaut 3) ; il suffit qu'un opérande soit double pour une division réelle ; ++ et -- existent en préfixe et en suffixe.
+Code :
+#include <stdio.h>
+
+int main(void) {
+    int a = 7, b = 2;
+    printf("%d %d %d\n", a + b, a - b, a * b);   /* 9 5 14 */
+    printf("%d\n", a / b);                       /* 3   : division entière entre deux int */
+    printf("%f\n", (double) a / b);              /* 3.5 : division réelle */
+    printf("%d\n", a % b);                       /* 1   : reste (modulo) */
+
+    a++;                                         /* a = a + 1 */
+    a += 2;                                      /* a = a + 2 */
+    printf("%d %d\n", a, (a + b) * 2);           /* 10 24 : les parenthèses fixent la priorité */
+    return 0;
+}

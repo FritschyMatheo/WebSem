@@ -1,0 +1,17 @@
+Titre : Regrouper des données dans une structure ou une classe
+Langage : python
+Question : Comment créer un type avec plusieurs champs, par exemple une personne avec un nom et un âge ?
+Mots-clés : structure, struct, classe, class, objet, champ, champs, attribut, attributs, enregistrement, record, type personnalisé, constructeur, méthode, instance, objet, programmation orientée objet
+Explication : Une structure (ou une classe) regroupe sous un seul type plusieurs champs de types différents ; on crée ensuite des valeurs de ce type et on accède à chaque champ avec le point. Une classe ajoute des méthodes, c'est-à-dire des fonctions qui agissent sur les champs de l'objet. class définit le type ; __init__ est le constructeur et self désigne l'objet courant ; @dataclass génère __init__ et __repr__ automatiquement.
+Code :
+class Personne:
+    def __init__(self, nom, age):     # constructeur
+        self.nom = nom                # champs (attributs)
+        self.age = age
+
+    def se_presenter(self):           # méthode
+        print(f"Je suis {self.nom}, {self.age} ans")
+
+p = Personne("Alice", 30)             # création d'un objet
+p.age += 1                            # accès à un champ
+p.se_presenter()                      # Je suis Alice, 31 ans

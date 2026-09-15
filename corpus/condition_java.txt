@@ -1,0 +1,23 @@
+Titre : Tester une condition avec if, else if et else
+Langage : java
+Question : Comment exécuter du code seulement si une condition est vraie ?
+Mots-clés : condition, conditions, if, else, elif, sinon, si, alors, test, tester, comparer, comparaison, booléen, vrai, faux, opérateurs logiques, and, or, not, branchement, signe d'un nombre
+Explication : L'instruction if évalue une condition (une expression booléenne construite avec les comparaisons ==, !=, <, >, <=, >= et les opérateurs logiques et, ou, non) ; si elle est vraie, le bloc qui suit est exécuté, sinon on passe au else if suivant, ou au else final. Exemple : dire si un nombre est négatif, nul ou positif. La condition doit être un boolean (pas un int) ; opérateurs logiques &&, || et !.
+Code :
+public class Condition {
+    public static void main(String[] args) {
+        int n = 7;
+
+        if (n < 0) {
+            System.out.println("négatif");
+        } else if (n == 0) {
+            System.out.println("nul");
+        } else {
+            System.out.println("positif");
+        }
+
+        if (n % 2 == 0 && n > 10) {   // opérateurs logiques : &&, ||, !
+            System.out.println("pair et plus grand que 10");
+        }
+    }
+}

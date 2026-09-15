@@ -36,18 +36,19 @@ _TOURNURE = re.compile(
     r"|\b(?:le|la)\s+même(?:\s+chose)?\b")
 
 # Mots qui demandent la piste suivante du classement (« une autre ? », « la suivante »).
-SUIVANT = {"autre", "autres", "suivant", "suivante", "alternative", "sinon", "encore"}
+SUIVANT = {"autre", "autres", "suivant", "suivante", "alternative", "encore"}
 
 # Mots qui ne désignent jamais un sujet à eux seuls : on les ignore pour décider
 # si la question apporte un contenu nouveau (« et ça, traduis en java »).
+# Attention : pas de mot qui est un sujet du corpus (« fonction », « programme », « sinon »…).
 MARQUEURS = ANAPHORES | SUIVANT | {
     "version", "langage", "traduis", "traduire", "traduction", "traduit", "réécris", "réécrire",
-    "reecris", "reecrire", "adapte", "adapter", "maintenant", "plutôt", "plutot", "fonction",
-    "programme", "solution", "fiche", "réponse", "reponse", "chose", "truc", "ok", "d'accord",
+    "reecris", "reecrire", "adapte", "adapter", "maintenant", "plutôt", "plutot",
+    "solution", "fiche", "réponse", "reponse", "chose", "truc", "ok", "d'accord",
     "daccord", "voir", "équivalent", "equivalent", "là",
 }
 
-_DEBUT_SUITE = re.compile(r"^\s*(?:(?:et|puis|ensuite|ok|d'accord|maintenant|sinon)\b[\s,]*)+", re.I)
+_DEBUT_SUITE = re.compile(r"^\s*(?:(?:et|puis|ensuite|ok|d'accord|maintenant)\b[\s,]*)+", re.I)
 _FIN = re.compile(r"[\s?!.,;:]+$")
 
 # Mention de langage à retirer d'une question avant d'en changer :
@@ -134,7 +135,8 @@ class Conversation:
         # Langage : les motifs du pipeline d'abord (« en c », « c plus plus »), puis un alias isolé (« et c ? »).
         langage = detecter_langage(q)
         contenu = []
-        for m in nettoyer_mots(bruts):
+        # « cette fonction en java » : le nom de la tournure désigne la réponse précédente, pas un sujet.
+        for m in nettoyer_mots(tokeniser(_TOURNURE.sub(" ", q.lower()))):
             if m in ALIAS_LANGAGES:
                 langage = langage or ALIAS_LANGAGES[m]
             elif m not in MARQUEURS:

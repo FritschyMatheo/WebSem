@@ -1,0 +1,15 @@
+Titre : Dictionnaire : associer des clés à des valeurs
+Langage : python
+Question : Comment stocker des paires clé et valeur et retrouver une valeur à partir de sa clé ?
+Mots-clés : dictionnaire, dict, map, hashmap, table associative, table de hachage, clé, clés, valeur, clé valeur, associer, association, annuaire, rechercher par clé, unordered_map
+Explication : Un dictionnaire (ou table associative) associe à chaque clé une valeur, sans passer par des indices : on ajoute ou modifie avec dictionnaire[clé] = valeur, on relit avec dictionnaire[clé], on teste la présence d'une clé et on parcourt les paires. La recherche par clé est très rapide grâce au hachage. Exemple : un annuaire nom vers âge. dict est intégré au langage ; get(clé, défaut) évite l'erreur si la clé manque ; l'ordre d'insertion est conservé.
+Code :
+ages = {"Alice": 30, "Bob": 25}      # création
+ages["Chloé"] = 35                   # ajout
+ages["Bob"] = 26                     # modification
+print(ages["Alice"])                 # lecture : 30
+print("Bob" in ages)                 # présence d'une clé : True
+print(ages.get("Zoé", 0))            # valeur par défaut si absente : 0
+
+for nom, age in ages.items():        # parcours des paires
+    print(nom, age)

@@ -1,0 +1,13 @@
+Titre : Sortir d'une boucle ou sauter un tour (break, continue)
+Langage : python
+Question : Comment arrêter une boucle avant la fin ou passer directement au tour suivant ?
+Mots-clés : break, continue, sortir, quitter, arrêter, interrompre, sauter, passer, tour suivant, boucle, itération, condition d'arrêt
+Explication : break interrompt immédiatement la boucle en cours ; continue abandonne le tour courant et passe directement au suivant. On s'en sert pour arrêter une recherche dès qu'on a trouvé, ou pour ignorer certaines valeurs sans imbriquer de if. Une boucle for ou while peut avoir un else, exécuté seulement si aucun break n'a eu lieu.
+Code :
+for n in range(1, 11):
+    if n % 2 == 0:
+        continue          # nombre pair : on passe au suivant
+    if n > 7:
+        break             # on arrête tout dès que n dépasse 7
+    print(n, end=" ")     # 1 3 5 7
+print()

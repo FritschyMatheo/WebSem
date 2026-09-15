@@ -1,0 +1,15 @@
+Titre : Définir et appeler une fonction
+Langage : python
+Question : Comment écrire une fonction avec des paramètres et une valeur de retour ?
+Mots-clés : fonction, fonctions, définir, déclarer, appeler, appel, paramètre, paramètres, argument, arguments, valeur de retour, return, retourner, renvoyer, méthode, procédure, void, réutiliser, découper, sous-programme
+Explication : Une fonction regroupe des instructions sous un nom pour les réutiliser : on la définit une fois avec ses paramètres (les valeurs qu'elle reçoit) et son résultat (renvoyé par return), puis on l'appelle autant de fois qu'on veut. Une fonction sans résultat sert seulement à son effet (afficher, modifier). Exemple : aire d'un rectangle et message de bienvenue. def définit la fonction ; un paramètre peut avoir une valeur par défaut ; sans return, la fonction renvoie None.
+Code :
+def aire_rectangle(largeur, hauteur):     # deux paramètres
+    return largeur * hauteur              # valeur de retour
+
+def saluer(nom="inconnu"):                # valeur par défaut, pas de retour
+    print("Bonjour", nom)
+
+print(aire_rectangle(3, 4))   # appel : 12
+saluer("Alice")
+saluer()                      # Bonjour inconnu

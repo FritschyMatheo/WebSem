@@ -1,0 +1,21 @@
+Titre : Définir et appeler une fonction
+Langage : c
+Question : Comment écrire une fonction avec des paramètres et une valeur de retour ?
+Mots-clés : fonction, fonctions, définir, déclarer, appeler, appel, paramètre, paramètres, argument, arguments, valeur de retour, return, retourner, renvoyer, méthode, procédure, void, réutiliser, découper, sous-programme
+Explication : Une fonction regroupe des instructions sous un nom pour les réutiliser : on la définit une fois avec ses paramètres (les valeurs qu'elle reçoit) et son résultat (renvoyé par return), puis on l'appelle autant de fois qu'on veut. Une fonction sans résultat sert seulement à son effet (afficher, modifier). Exemple : aire d'un rectangle et message de bienvenue. Le type de retour et celui de chaque paramètre sont obligatoires ; void signifie « ne renvoie rien » ; une fonction doit être déclarée avant son premier appel (prototype ou définition plus haut).
+Code :
+#include <stdio.h>
+
+int aire_rectangle(int largeur, int hauteur) {   /* type de retour, paramètres typés */
+    return largeur * hauteur;
+}
+
+void saluer(const char *nom) {                   /* void : ne renvoie rien */
+    printf("Bonjour %s\n", nom);
+}
+
+int main(void) {
+    printf("%d\n", aire_rectangle(3, 4));        /* appel : 12 */
+    saluer("Alice");
+    return 0;
+}

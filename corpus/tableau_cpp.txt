@@ -1,0 +1,25 @@
+Titre : Créer et parcourir un tableau (liste)
+Langage : c++
+Question : Comment créer un tableau, accéder à un élément par son indice et connaître sa taille ?
+Mots-clés : tableau, tableaux, liste, array, vector, arraylist, créer, déclarer, indice, index, élément, accès, taille, longueur, length, len, size, ajouter, append, parcourir, case, collection
+Explication : Un tableau range plusieurs valeurs du même type sous un seul nom ; chaque valeur a un indice qui commence à 0, et le dernier indice vaut taille moins 1. On lit ou modifie une case avec tableau[i], on obtient la taille avec la fonction dédiée, et on parcourt toutes les cases avec une boucle. Accéder hors des bornes est une erreur. std::vector est le tableau dynamique (push_back, size ; at(i) vérifie les bornes) ; std::array pour une taille fixe.
+Code :
+#include <iostream>
+#include <vector>
+
+int main() {
+    std::vector<int> notes = {12, 15, 9};        // tableau dynamique
+    notes.push_back(18);                         // ajout en fin
+    std::cout << notes[0] << " " << notes.back() << std::endl;   // 12 18
+    notes[1] = 16;                               // modification
+    std::cout << notes.size() << std::endl;      // taille : 4
+
+    for (size_t i = 0; i < notes.size(); i++) {  // parcours par indice
+        std::cout << i << " : " << notes[i] << std::endl;
+    }
+    for (int n : notes) {                        // parcours direct des valeurs
+        std::cout << n << " ";
+    }
+    std::cout << std::endl;
+    return 0;
+}

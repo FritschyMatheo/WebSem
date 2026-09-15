@@ -1,0 +1,18 @@
+Titre : Écrire des commentaires dans le code
+Langage : java
+Question : Comment mettre un commentaire dans le code ?
+Mots-clés : commentaire, commentaires, commenter, annoter, annotation, documentation, documenter, docstring, javadoc, remarque, ignoré, désactiver du code
+Explication : Un commentaire est un texte ignoré par le compilateur ou l'interpréteur : il explique le pourquoi du code aux humains, documente une fonction ou désactive temporairement une ligne. Il existe des commentaires de fin de ligne et des commentaires de bloc sur plusieurs lignes. // et /* ... */ comme en C ; /** ... */ est un commentaire Javadoc, exploité par l'outil de documentation.
+Code :
+/**
+ * Commentaire de documentation (Javadoc) : décrit la classe ou la méthode.
+ */
+public class Commentaires {
+    /* Commentaire de bloc
+       sur plusieurs lignes */
+    public static void main(String[] args) {
+        int x = 1;   // commentaire de fin de ligne
+        // System.out.println("cette ligne est désactivée");
+        System.out.println(x);
+    }
+}

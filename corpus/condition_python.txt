@@ -1,0 +1,17 @@
+Titre : Tester une condition avec if, else if et else
+Langage : python
+Question : Comment exécuter du code seulement si une condition est vraie ?
+Mots-clés : condition, conditions, if, else, elif, sinon, si, alors, test, tester, comparer, comparaison, booléen, vrai, faux, opérateurs logiques, and, or, not, branchement, signe d'un nombre
+Explication : L'instruction if évalue une condition (une expression booléenne construite avec les comparaisons ==, !=, <, >, <=, >= et les opérateurs logiques et, ou, non) ; si elle est vraie, le bloc qui suit est exécuté, sinon on passe au else if suivant, ou au else final. Exemple : dire si un nombre est négatif, nul ou positif. Les blocs sont délimités par l'indentation ; elif abrège else if ; les opérateurs logiques s'écrivent and, or, not.
+Code :
+n = int(input("Un nombre ? "))
+
+if n < 0:
+    print("négatif")
+elif n == 0:
+    print("nul")
+else:
+    print("positif")
+
+if n % 2 == 0 and n > 10:       # opérateurs logiques : and, or, not
+    print("pair et plus grand que 10")

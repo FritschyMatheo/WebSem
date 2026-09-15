@@ -1,0 +1,31 @@
+Titre : Gérer une erreur (exception ou code de retour)
+Langage : c
+Question : Comment empêcher le programme de planter quand une opération échoue, par exemple une division par zéro ?
+Mots-clés : erreur, erreurs, exception, exceptions, try, except, catch, finally, throw, raise, gérer, capturer, lever, planter, plantage, division par zéro, code de retour, errno, robuste
+Explication : Une opération peut échouer (division par zéro, texte qui n'est pas un nombre, fichier absent). Les langages à exceptions signalent l'échec en levant une exception que l'appelant capture dans un bloc try catch pour réagir sans arrêter le programme ; le C, lui, renvoie un code de retour ou une valeur spéciale que l'on doit tester après chaque appel. Pas d'exceptions : on teste la valeur de retour (NULL, -1, 0) et errno ; perror affiche le message d'erreur système.
+Code :
+#include <stdio.h>
+#include <errno.h>
+
+/* Pas d'exceptions en C : on renvoie un code d'erreur et le résultat par pointeur */
+int diviser(int a, int b, int *resultat) {
+    if (b == 0) {
+        return -1;             /* échec */
+    }
+    *resultat = a / b;
+    return 0;                  /* succès */
+}
+
+int main(void) {
+    int r;
+    if (diviser(10, 0, &r) != 0) {
+        printf("Erreur : division par zéro\n");
+    }
+    FILE *f = fopen("absent.txt", "r");
+    if (f == NULL) {           /* valeur spéciale + errno */
+        perror("fopen");       /* fopen: No such file or directory */
+        return 1;
+    }
+    fclose(f);
+    return 0;
+}

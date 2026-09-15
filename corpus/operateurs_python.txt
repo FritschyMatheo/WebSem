@@ -1,0 +1,15 @@
+Titre : Opérateurs arithmétiques, division entière et modulo
+Langage : python
+Question : Comment faire les calculs de base : addition, division entière, reste (modulo), incrémentation ?
+Mots-clés : opérateur, opérateurs, arithmétique, calcul, calculer, addition, soustraction, multiplication, division, division entière, quotient, reste, modulo, incrémenter, incrémentation, décrémenter, priorité, parenthèses
+Explication : Les opérateurs arithmétiques sont + - * / et % (le reste de la division entière). Selon le langage, la division de deux entiers donne un entier (le quotient) ou un réel ; le modulo sert à tester la parité ou à revenir dans un intervalle. Les raccourcis += et ++ modifient une variable sur place, et les parenthèses fixent la priorité des calculs. / donne toujours un réel, // est la division entière, ** la puissance ; il n'y a pas de ++ (on écrit += 1).
+Code :
+a, b = 7, 2
+print(a + b, a - b, a * b)   # 9 5 14
+print(a / b)                 # 3.5  : division réelle
+print(a // b)                # 3    : division entière (quotient)
+print(a % b)                 # 1    : reste (modulo)
+print(a ** b)                # 49   : puissance
+
+a += 1                       # a = a + 1  (pas de ++ en Python)
+print(a, (a + b) * 2)        # 8 20 : les parenthèses fixent la priorité

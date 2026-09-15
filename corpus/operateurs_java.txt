@@ -1,0 +1,20 @@
+Titre : Opérateurs arithmétiques, division entière et modulo
+Langage : java
+Question : Comment faire les calculs de base : addition, division entière, reste (modulo), incrémentation ?
+Mots-clés : opérateur, opérateurs, arithmétique, calcul, calculer, addition, soustraction, multiplication, division, division entière, quotient, reste, modulo, incrémenter, incrémentation, décrémenter, priorité, parenthèses
+Explication : Les opérateurs arithmétiques sont + - * / et % (le reste de la division entière). Selon le langage, la division de deux entiers donne un entier (le quotient) ou un réel ; le modulo sert à tester la parité ou à revenir dans un intervalle. Les raccourcis += et ++ modifient une variable sur place, et les parenthèses fixent la priorité des calculs. Comme en C : 7 / 2 vaut 3, 7 / 2.0 vaut 3.5 ; Math.pow pour la puissance.
+Code :
+public class Operateurs {
+    public static void main(String[] args) {
+        int a = 7, b = 2;
+        System.out.println((a + b) + " " + (a - b) + " " + a * b);   // 9 5 14
+        System.out.println(a / b);              // 3   : division entière entre deux int
+        System.out.println((double) a / b);     // 3.5 : division réelle
+        System.out.println(a % b);              // 1   : reste (modulo)
+        System.out.println(Math.pow(a, b));     // 49.0 : puissance
+
+        a++;                                    // a = a + 1
+        a += 2;                                 // a = a + 2
+        System.out.println(a + " " + (a + b) * 2);   // 10 24 : les parenthèses fixent la priorité
+    }
+}
