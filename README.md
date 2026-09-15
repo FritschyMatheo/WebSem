@@ -33,10 +33,40 @@ python chatbot.py --aide-methodes                        # méthodes disponibles
 ```
 
 Commandes dans la boucle interactive : `/methode <nom>`, `/methodes`, `/langage <python|c|java|c++|auto>`,
-`/explique`, `/comparer <question>`, `/sujets`, `/aide`, `/quitter`.
+`/explique`, `/comparer <question>`, `/sujets`, `/contexte`, `/oublier`, `/aide`, `/quitter`.
 
 Le langage est détecté dans la question (« en C », « en python », « c++ »). Sans mention, le chatbot
 répond dans le langage dont la fiche a le meilleur score.
+
+## Conversation : « et ça en java ? »
+
+La boucle interactive (read-eval-print loop) se souvient de sa dernière réponse. On peut donc enchaîner :
+
+```
+vous > quel code fait la somme d'une liste ?
+🤖 Somme des éléments d'une liste [c++]   (méthode tfidf, score 0.443)
+vous > et en C ?
+   ↪ « ça » = Somme des éléments d'une liste [c++] → même sujet en c
+   ↪ question reformulée : « quel code fait la somme d'une liste en c »
+🤖 Somme des éléments d'une liste [c]   (méthode tfidf, langage c, score 0.423)
+vous > et le maximum ?
+   ↪ nouveau sujet, langage repris de la réponse précédente : c
+🤖 Maximum d'une liste [c]
+vous > une autre ?
+   ↪ piste n°2 du classement pour « le maximum en c »
+```
+
+Formes comprises : « et en java ? », « et ça en C ? », « pareil en python », « la même chose en c++ »,
+« cette fonction en java », « et le maximum ? » (nouveau sujet, même langage), « une autre ? » / « la suivante »
+(piste suivante du dernier classement). « Et ça ? » tout seul fait demander une précision.
+
+Le mécanisme (`moteur/conversation.py`, chapitre 13) est fait à la main : on repère les indices de suite
+(« et » en tête, une anaphore comme « ça », ou une question réduite à un nom de langage), on décide ce qui est
+nouveau (langage ? sujet ?) et ce qui est repris, puis on **réécrit une question complète** que le moteur
+traite comme n'importe quelle autre. « ça » devient en plus un filtre sur le sujet de la dernière fiche,
+exactement comme le langage est un filtre sur `Document.langage`. Le mode `--explique` (ou `/explique`)
+montre cette étape en tête de trace. `/contexte` affiche ce que désigne « ça », `/oublier` repart de zéro.
+La page web et l'API JSON restent sans état : chaque requête est une question complète.
 
 ## Correspondance cours ↔ code
 
@@ -54,7 +84,8 @@ répond dans le langage dont la fiche a le meilleur score.
 | 10. Ranking | `moteur/ranking.py` | vecteur requête + tri | `transform` + `cosine_similarity` |
 | 11. Doc2Vec | `moteur/doc2vec.py` | (moyenne des embeddings, chap. 9) | `gensim.Doc2Vec` |
 | 12. Whoosh | `moteur/whoosh_index.py` | — | `whoosh` (schéma, index, `QueryParser`) |
-| 13. Interface | `chatbot.py` | CLI interactive | serveur Flask + JSON `/rechercher` |
+| 13. Interface | `chatbot.py` | CLI interactive (REPL) | serveur Flask + JSON `/rechercher` |
+| 13. Interface (dialogue) | `moteur/conversation.py` | mémoire de la dernière réponse : « et ça en java ? » | — |
 | Assemblage | `moteur/pipeline.py` | classe `Moteur`, méthodes de scoring, trace « explication » | |
 
 Méthodes de scoring sélectionnables : `booleen`, `tfidf` (défaut), `tfidf-sklearn`, `bm25`, `bm25-lib`,

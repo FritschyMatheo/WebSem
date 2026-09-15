@@ -120,6 +120,10 @@ class Resultat:
     classement: list = field(default_factory=list)   # [(Document, score), ...]
     trace: str = ""
     avertissement: str | None = None
+    # Renseignés par la mémoire de dialogue (chap. 13, conversation.py) :
+    question_initiale: str | None = None   # ce que l'utilisateur a tapé, si `question` a été reformulée
+    contexte: str | None = None            # comment la question a été comprise (« ça » = fiche …)
+    message: str | None = None             # réponse directe sans recherche (demande de précision)
 
 
 # --------------------------------------------------------------------------- moteur
@@ -162,6 +166,10 @@ class Moteur:
         for d in self.documents:
             vus.setdefault(d.titre, []).append(d.langage)
         return [(t, sorted(l)) for t, l in vus.items()]
+
+    def langages_du_sujet(self, sujet):
+        """Langages dans lesquels existe la fiche d'un sujet (« somme » → [c, c++, java, python])."""
+        return sorted(d.langage for d in self.documents if d.sujet == sujet)
 
     def methodes_disponibles(self):
         return [(nom, desc, paquet_disponible(paquet)) for nom, (desc, paquet) in METHODES.items()]
@@ -217,7 +225,9 @@ class Moteur:
                     f"(vocabulaire brut naïf : {len(self.index_naif)} formes)")
 
     # ------------------------------------------------------------------ recherche
-    def rechercher(self, question, methode="tfidf", langage=None, k=3, explication=False):
+    def rechercher(self, question, methode="tfidf", langage=None, k=3, explication=False, sujet=None):
+        """`sujet` (Document.sujet) restreint les candidats à un sujet : c'est ce que fait « ça »
+        dans « et ça en java ? » (chap. 13). Post-filtre, comme le langage."""
         if methode not in METHODES:
             raise ValueError(f"Méthode inconnue : {methode} (choix : {', '.join(METHODES)})")
         trace = Trace(explication)
@@ -230,6 +240,8 @@ class Moteur:
         trace.titre("Langage demandé")
         trace.ligne(f"{lang or 'aucun (tous les langages)'}"
                     + (" — imposé" if langage else " — détecté dans la question" if lang else ""))
+        if sujet:
+            trace.ligne(f"Sujet imposé par le contexte : {sujet} (fiches {sujet}_*)")
 
         self._tracer_index(sans_stop, stems, trace)
 
@@ -243,12 +255,15 @@ class Moteur:
         candidats = list(scores.items())
         if lang:
             candidats = [(i, s) for i, s in candidats if self.documents[i].langage == lang]
+        if sujet:
+            candidats = [(i, s) for i, s in candidats if self.documents[i].sujet == sujet]
         if methode not in METHODES_EMBEDDINGS:
             candidats = [(i, s) for i, s in candidats if s > 0]
         candidats.sort(key=lambda x: (-x[1], self.noms_docs[x[0]]))
 
         trace.titre(f"Chapitre 10 — Classement final ({methode}"
-                    + (f", filtré sur {lang}" if lang else "") + ")")
+                    + (f", filtré sur {lang}" if lang else "")
+                    + (f", sujet {sujet}" if sujet else "") + ")")
         trace.tableau(["rang", "document", "score"],
                       [[r + 1, self.noms_docs[i], f"{s:.4f}"] for r, (i, s) in enumerate(candidats[:max(k, 5)])])
         if not candidats:

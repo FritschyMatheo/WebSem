@@ -13,5 +13,6 @@
     ranking.py         chap. 10  classement par score
     doc2vec.py         chap. 11  gensim Doc2Vec
     whoosh_index.py    chap. 12  moteur Whoosh
+    conversation.py    chap. 13  mémoire de dialogue : « et ça en java ? », « et le maximum ? »
     pipeline.py        assemble le tout (classe Moteur) et produit la trace « explication »
 """

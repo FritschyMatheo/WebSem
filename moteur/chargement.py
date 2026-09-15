@@ -32,6 +32,19 @@ class Document:
         return " ".join([self.titre, self.question, self.mots_cles, self.explication,
                          "langage " + self.langage])
 
+    @property
+    def sujet(self):
+        """« somme » pour somme_python / somme_cpp : le nom sans son suffixe de langage.
+        Les fiches somme_* sont les versions d'un même sujet (utilisé par « et ça en java ? »)."""
+        for suffixe in SUFFIXES_LANGAGE:
+            if self.nom.endswith(suffixe):
+                return self.nom[:-len(suffixe)]
+        return self.nom
+
+
+# Convention de nommage du corpus : <sujet>_<suffixe>.txt (c++ → cpp).
+SUFFIXES_LANGAGE = ("_python", "_c", "_java", "_cpp")
+
 
 def lire_fiche(chemin):
     """Découpe une fiche « Clé : valeur » + bloc « Code : » en Document."""

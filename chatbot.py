@@ -12,18 +12,23 @@ import argparse
 import sys
 
 from moteur.pipeline import Moteur, METHODES, MethodeIndisponible, LANGAGES, ALIAS_LANGAGES
+from moteur.conversation import Conversation
 
 # Windows : forcer l'UTF-8 sur la sortie (accents, flèches, emoji).
 for flux in (sys.stdout, sys.stderr):
     if hasattr(flux, "reconfigure"):
         flux.reconfigure(encoding="utf-8", errors="replace")
 
-BANNIERE = """
-╭──────────────────────────────────────────────────────────────╮
-│  Chatbot d'aide à la programmation — Du Texte au Sens        │
-│  Posez une question (« comment trier une liste en java ? »)  │
-│  /aide pour les commandes, /quitter pour sortir              │
-╰──────────────────────────────────────────────────────────────╯"""
+_LIGNES_BANNIERE = [
+    "Chatbot d'aide à la programmation — Du Texte au Sens",
+    "Posez une question : « quel code fait la somme d'une liste ? »",
+    "Enchaînez : « et en C ? », « et ça en java ? », « et le maximum ? »",
+    "/aide pour les commandes, /quitter pour sortir",
+]
+_LARGEUR = max(len(l) for l in _LIGNES_BANNIERE) + 4
+BANNIERE = ("\n╭" + "─" * _LARGEUR + "╮\n"
+            + "\n".join(f"│  {l:<{_LARGEUR - 2}}│" for l in _LIGNES_BANNIERE)
+            + "\n╰" + "─" * _LARGEUR + "╯")
 
 AIDE = """Commandes :
   /aide                 cette aide
@@ -33,7 +38,11 @@ AIDE = """Commandes :
   /explique             activer / désactiver la trace du pipeline
   /comparer <question>  poser la question avec toutes les méthodes et comparer les classements
   /sujets               liste des sujets couverts par le corpus
-  /quitter              sortir"""
+  /contexte             ce que désigne « ça » (la dernière réponse)
+  /oublier              oublier la conversation en cours
+  /quitter              sortir
+Le chatbot se souvient de sa dernière réponse : après une question, essayez
+  « et en java ? »  « et ça en C ? »  « pareil en python »  « et le maximum ? »  « une autre ? »"""
 
 
 class Etat:
@@ -49,6 +58,13 @@ def afficher_resultat(res):
     if res.trace:
         print(res.trace)
         print()
+    if res.message:
+        print("🤖 " + res.message)
+        return
+    if res.contexte:
+        print("   ↪ " + res.contexte)
+        if res.question_initiale:
+            print(f"   ↪ question reformulée : « {res.question} »")
     if not res.classement:
         print("🤖 Je n'ai rien trouvé pour cette question.")
         if res.avertissement:
@@ -97,18 +113,31 @@ def afficher_sujets(moteur):
         print(f"  - {titre}  [{', '.join(langages)}]")
 
 
+def afficher_contexte(conv):
+    description = conv.description_contexte()
+    if not description:
+        print("Pas de contexte : aucune question posée pour l'instant.")
+        return
+    print(f"« ça » = {description}")
+    if conv.derniere_fiche:
+        print(f"  versions disponibles : {', '.join(conv.moteur.langages_du_sujet(conv.derniere_fiche.sujet))}")
+    print(f"  dernière question cherchée : « {conv.derniere_question} »")
+
+
 # --------------------------------------------------------------------------- CLI
-def repondre(moteur, etat, question):
+def repondre(conv, etat, question):
+    """Read-eval-print : la question passe par la mémoire de dialogue (chap. 13) puis par le moteur."""
     try:
-        res = moteur.rechercher(question, etat.methode, etat.langage, etat.k, etat.explique)
+        res = conv.poser(question, etat.methode, etat.langage, etat.k, etat.explique)
     except MethodeIndisponible as e:
         print(f"⚠ {e}")
         return
     afficher_resultat(res)
 
 
-def traiter_commande(ligne, moteur, etat):
+def traiter_commande(ligne, conv, etat):
     """Renvoie False pour quitter."""
+    moteur = conv.moteur
     commande, _, argument = ligne.partition(" ")
     commande = commande.lower()
     argument = argument.strip()
@@ -143,27 +172,34 @@ def traiter_commande(ligne, moteur, etat):
             print("Usage : /comparer <question>")
     elif commande == "/sujets":
         afficher_sujets(moteur)
+    elif commande == "/contexte":
+        afficher_contexte(conv)
+    elif commande == "/oublier":
+        conv.oublier()
+        print("Conversation oubliée : la prochaine question repart de zéro.")
     else:
         print("Commande inconnue. /aide pour la liste.")
     return True
 
 
-def boucle_interactive(moteur, etat):
+def boucle_interactive(conv, etat):
+    """Le programme principal : lire une ligne, l'évaluer (commande ou question), afficher, recommencer."""
+    moteur = conv.moteur
     print(BANNIERE)
     print(f"Corpus : {moteur.N} fiches ; méthode : {etat.methode} ; stemmer : {moteur.stemmer_nom}")
     while True:
         try:
-            ligne = input("\nvous > ").strip()
+            ligne = input("\nvous > ").strip()          # read
         except (EOFError, KeyboardInterrupt):
             print()
             break
         if not ligne:
             continue
-        if ligne.startswith("/"):
-            if not traiter_commande(ligne, moteur, etat):
+        if ligne.startswith("/"):                        # eval : une commande…
+            if not traiter_commande(ligne, conv, etat):
                 break
             continue
-        repondre(moteur, etat, ligne)
+        repondre(conv, etat, ligne)                      # … ou une question (print inclus) ; loop
     print("À bientôt.")
 
 
@@ -272,6 +308,7 @@ def main():
 
     moteur = Moteur(args.corpus, args.stemmer)
     etat = Etat(args.methode, args.langage, args.explique, args.k)
+    conv = Conversation(moteur)
 
     if args.aide_methodes:
         afficher_methodes(moteur, etat)
@@ -282,9 +319,9 @@ def main():
         if args.comparer:
             afficher_comparaison(moteur, question, etat)
         else:
-            repondre(moteur, etat, question)
+            repondre(conv, etat, question)
     else:
-        boucle_interactive(moteur, etat)
+        boucle_interactive(conv, etat)
 
 
 if __name__ == "__main__":

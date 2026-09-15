@@ -24,7 +24,11 @@ python chatbot.py --aide-methodes                        # lists methods and whe
 python outils/generer_corpus.py                          # REGENERATES corpus/*.txt from SUJETS (overwrites edits)
 ```
 
-There is no test suite or linter. To sanity-check ranking after a change, run `--comparer` on a few questions; a good regression question is `"sauvegarder du texte dans un fichier"` (tfidf → lecture, bm25 → écriture, by design).
+There is no test suite or linter. To sanity-check ranking after a change, run `--comparer` on a few questions; a good regression question is `"sauvegarder du texte dans un fichier"` (tfidf → lecture, bm25 → écriture, by design). To check the conversation memory, pipe a script into the REPL:
+
+```bash
+printf '%s\n' "quel code fait la somme d'une liste ?" "et en C ?" "et ça en java ?" "et le maximum ?" "une autre ?" "/quitter" | PYTHONIOENCODING=utf-8 python chatbot.py
+```
 
 Console output is forced to UTF-8 in `chatbot.py`; when piping output in a shell here, set `PYTHONIOENCODING=utf-8`.
 
@@ -42,6 +46,7 @@ question ─► _analyser_question (tokeniser → nettoyer_mots → stem) ─►
          ─► language filter ─► drop score<=0 (except embeddings) ─► sort ─► Resultat(classement, trace)
 ```
 
+- **Conversation (REPL memory)** : `moteur/conversation.py`, class `Conversation`, wraps the `Moteur`; the CLI (`repondre`, one-shot and REPL) goes through `Conversation.poser()`, the web stays stateless. `comprendre()` classifies each input (`autonome`, `langage`, `sujet`, `autre_piste`, `ambigu`, `sans_contexte`) from raw tokens: leading `et`, anaphora (`ANAPHORES`, `_TOURNURE`), a language alias with no other content, `SUIVANT` words. It then *rewrites* a full question (`retirer_langage(previous) + " en X"` or `nettoyer_suite(q) + " en <langage du contexte>"`) and calls `Moteur.rechercher(..., sujet=...)`: `sujet` is a post-filter on `Document.sujet` (file name minus `_python/_c/_java/_cpp`), so « ça » = the last fiche is enforced structurally, not by scoring. Context = `derniere_fiche` (what « ça » means, also moved by « une autre ? »), `derniere_question` (as searched, already rewritten). `MARQUEURS` are words ignored when deciding whether an input brings a new subject; don't put real subject words there (`convertir` is a corpus subject). New `Resultat` fields: `question_initiale`, `contexte` (shown as `↪` lines), `message` (direct reply, no search). The chapter 13 trace block is prepended to `res.trace`.
 - `pretraiter()` is the single normalisation used for both documents and queries; anything that changes tokenisation or stemming changes the index, so the Moteur must be rebuilt (it is built once per process).
 - `Document.texte` indexes title + question + mots-clés + explication + "langage X". **The code block is not indexed** on purpose.
 - **Adding a scoring method** = add an entry to `METHODES` (name → (description, pip package or None)), implement `_scores_<name>` on `Moteur` (dashes become underscores), and add the name to `METHODES_EMBEDDINGS` if its scores are cosine-like (they are not filtered on `> 0` and trigger the "score faible" warning under 0.3). Lazy/expensive models go through `_charger(cle, fabrique, message)`.
