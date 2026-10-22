@@ -11,8 +11,8 @@
 import argparse
 import sys
 
-from moteur.pipeline import Moteur, METHODES, MethodeIndisponible, LANGAGES, ALIAS_LANGAGES
-from moteur.conversation import Conversation
+from Chatbot.moteur.pipeline import Moteur, METHODES, MethodeIndisponible, LANGAGES, ALIAS_LANGAGES
+from Chatbot.moteur.conversation import Conversation
 
 # Windows : forcer l'UTF-8 sur la sortie (accents, flèches, emoji).
 for flux in (sys.stdout, sys.stderr):
