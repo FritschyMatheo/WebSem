@@ -1,0 +1,7 @@
+declare tp1.nt
+charge V1
+parse nt V2
+unparse dot V3
+declare tp2.dot
+sauvegarde V4 V5
+compile V5

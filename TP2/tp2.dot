@@ -1,0 +1,4 @@
+digraph {
+bob->jouer [label="aime"];
+amy->joueur [label="aime"];
+}
